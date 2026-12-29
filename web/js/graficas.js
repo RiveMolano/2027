@@ -12,11 +12,11 @@ export function anillo(hecho, total) {
 }
 
 /** Columnas pulsables; la elegida se destaca y su valor se escribe fuera de la gráfica. */
-export function columnas(elementos, elegida) {
+export function columnas(elementos, elegida, prefijo = 'Semana del ') {
   const maximo = Math.max(...elementos.map((e) => e.valor), 0) || 1;
   return `<div class="columnas">${elementos.map((e, i) => {
     const alto = e.valor ? Math.max(4, Math.round((e.valor / maximo) * 88)) : 0;
-    return `<button type="button" data-columna="${i}" aria-pressed="${i === elegida}" aria-label="Semana del ${e.etiqueta}: ${e.texto}">
+    return `<button type="button" data-columna="${i}" aria-pressed="${i === elegida}" aria-label="${prefijo}${e.etiqueta}: ${e.texto}">
       <b><i style="height:${alto}px"></i></b><span>${e.etiqueta}</span></button>`;
   }).join('')}</div>`;
 }

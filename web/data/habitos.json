@@ -1,0 +1,13 @@
+{
+  "habitos": [
+    { "id": "gimnasio", "nombre": "Gimnasio", "dias": [1, 2, 3, 5, 0] },
+    { "id": "dieta", "nombre": "Dieta" },
+    { "id": "pasos", "nombre": "Pasos" },
+    { "id": "lectura", "nombre": "Leer 15 páginas" },
+    { "id": "agua", "nombre": "3 L de agua" },
+    { "id": "autoescuela", "nombre": "Autoescuela" },
+    { "id": "habitacion", "nombre": "Habitación y cama" },
+    { "id": "movil", "nombre": "Móvil menos de 4 h" },
+    { "id": "sueno", "nombre": "Horario de sueño" }
+  ]
+}
