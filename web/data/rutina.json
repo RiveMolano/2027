@@ -1,0 +1,409 @@
+{
+  "running": {
+    "minutos": 30,
+    "dias": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      0
+    ]
+  },
+  "dias": {
+    "1": {
+      "nombre": "Pierna",
+      "nota": "Moderado",
+      "ejercicios": [
+        {
+          "id": "sentadilla",
+          "nombre": "Sentadilla goblet o con barra",
+          "series": 3,
+          "reps": "8-10",
+          "principal": [
+            "quadriceps",
+            "glutes"
+          ],
+          "secundarios": [
+            "adductors",
+            "abdominals"
+          ]
+        },
+        {
+          "id": "prensa",
+          "nombre": "Prensa",
+          "series": 3,
+          "reps": "10-12",
+          "principal": [
+            "quadriceps"
+          ],
+          "secundarios": [
+            "glutes",
+            "adductors"
+          ]
+        },
+        {
+          "id": "rumano",
+          "nombre": "Peso muerto rumano",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "hamstrings",
+            "glutes"
+          ],
+          "secundarios": [
+            "lower_back"
+          ]
+        },
+        {
+          "id": "femoral",
+          "nombre": "Curl femoral",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "hamstrings"
+          ],
+          "secundarios": []
+        },
+        {
+          "id": "extension",
+          "nombre": "Extensión de cuádriceps",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "quadriceps"
+          ],
+          "secundarios": []
+        },
+        {
+          "id": "talones",
+          "nombre": "Talones",
+          "series": 3,
+          "reps": "15",
+          "principal": [
+            "calves"
+          ],
+          "secundarios": []
+        }
+      ]
+    },
+    "2": {
+      "nombre": "Push",
+      "ejercicios": [
+        {
+          "id": "banca",
+          "nombre": "Press banca",
+          "series": 4,
+          "reps": "8-10",
+          "principal": [
+            "chest"
+          ],
+          "secundarios": [
+            "triceps",
+            "shoulders"
+          ]
+        },
+        {
+          "id": "inclinado",
+          "nombre": "Press inclinado con mancuerna",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "chest"
+          ],
+          "secundarios": [
+            "shoulders",
+            "triceps"
+          ]
+        },
+        {
+          "id": "aperturas",
+          "nombre": "Aperturas o cruce de poleas",
+          "series": 3,
+          "reps": "12-15",
+          "principal": [
+            "chest"
+          ],
+          "secundarios": [
+            "shoulders"
+          ]
+        },
+        {
+          "id": "militar",
+          "nombre": "Press militar",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "shoulders"
+          ],
+          "secundarios": [
+            "triceps"
+          ]
+        },
+        {
+          "id": "laterales",
+          "nombre": "Elevaciones laterales",
+          "series": 3,
+          "reps": "12-15",
+          "principal": [
+            "shoulders"
+          ],
+          "secundarios": [
+            "traps"
+          ]
+        },
+        {
+          "id": "triceps-polea",
+          "nombre": "Tríceps en polea",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "triceps"
+          ],
+          "secundarios": []
+        }
+      ]
+    },
+    "3": {
+      "nombre": "Pull",
+      "ejercicios": [
+        {
+          "id": "jalon",
+          "nombre": "Dominadas o jalón",
+          "series": 4,
+          "reps": "8-10",
+          "principal": [
+            "lats"
+          ],
+          "secundarios": [
+            "biceps",
+            "upper_back"
+          ]
+        },
+        {
+          "id": "remo",
+          "nombre": "Remo con barra o mancuerna",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "upper_back",
+            "lats"
+          ],
+          "secundarios": [
+            "biceps",
+            "lower_back"
+          ]
+        },
+        {
+          "id": "remo-polea",
+          "nombre": "Remo en polea baja",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "upper_back"
+          ],
+          "secundarios": [
+            "lats",
+            "biceps"
+          ]
+        },
+        {
+          "id": "facepull",
+          "nombre": "Face pull o pull-over",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "shoulders",
+            "upper_back"
+          ],
+          "secundarios": [
+            "lats",
+            "traps"
+          ]
+        },
+        {
+          "id": "curl",
+          "nombre": "Curl",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "biceps"
+          ],
+          "secundarios": [
+            "forearms"
+          ]
+        },
+        {
+          "id": "martillo",
+          "nombre": "Curl martillo",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "biceps",
+            "forearms"
+          ],
+          "secundarios": []
+        }
+      ]
+    },
+    "5": {
+      "nombre": "Torso",
+      "ejercicios": [
+        {
+          "id": "banca",
+          "nombre": "Press banca o máquina",
+          "series": 3,
+          "reps": "8-10",
+          "principal": [
+            "chest"
+          ],
+          "secundarios": [
+            "triceps",
+            "shoulders"
+          ]
+        },
+        {
+          "id": "aperturas",
+          "nombre": "Aperturas",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "chest"
+          ],
+          "secundarios": [
+            "shoulders"
+          ]
+        },
+        {
+          "id": "jalon",
+          "nombre": "Jalón",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "lats"
+          ],
+          "secundarios": [
+            "biceps",
+            "upper_back"
+          ]
+        },
+        {
+          "id": "remo-polea",
+          "nombre": "Remo en polea",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "upper_back"
+          ],
+          "secundarios": [
+            "lats",
+            "biceps"
+          ]
+        },
+        {
+          "id": "laterales",
+          "nombre": "Elevaciones laterales",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "shoulders"
+          ],
+          "secundarios": [
+            "traps"
+          ]
+        },
+        {
+          "id": "triceps-polea",
+          "nombre": "Tríceps",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "triceps"
+          ],
+          "secundarios": []
+        },
+        {
+          "id": "curl",
+          "nombre": "Bíceps",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "biceps"
+          ],
+          "secundarios": [
+            "forearms"
+          ]
+        }
+      ]
+    },
+    "0": {
+      "nombre": "Brazo",
+      "nota": "Volumen moderado",
+      "ejercicios": [
+        {
+          "id": "curl-barra",
+          "nombre": "Curl con barra",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "biceps"
+          ],
+          "secundarios": [
+            "forearms"
+          ]
+        },
+        {
+          "id": "martillo",
+          "nombre": "Curl martillo",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "biceps",
+            "forearms"
+          ],
+          "secundarios": []
+        },
+        {
+          "id": "scott",
+          "nombre": "Curl Scott o concentrado",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "biceps"
+          ],
+          "secundarios": []
+        },
+        {
+          "id": "frances",
+          "nombre": "Press francés",
+          "series": 3,
+          "reps": "10",
+          "principal": [
+            "triceps"
+          ],
+          "secundarios": []
+        },
+        {
+          "id": "triceps-polea",
+          "nombre": "Tríceps en polea",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "triceps"
+          ],
+          "secundarios": []
+        },
+        {
+          "id": "patada",
+          "nombre": "Patada de tríceps",
+          "series": 3,
+          "reps": "12",
+          "principal": [
+            "triceps"
+          ],
+          "secundarios": []
+        }
+      ]
+    }
+  }
+}
