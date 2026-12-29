@@ -31,19 +31,15 @@
       </div>
       <div class="tarjeta destacada" id="hoy-entreno"><p class="etiqueta">Entrenamiento</p><p class="suave">Cargando…</p></div>
       <div class="tarjeta" id="hoy-comidas"><p class="etiqueta">Comidas de hoy</p><p class="suave">Cargando…</p></div>
+      <div class="tarjeta" id="hoy-habitos"><p class="etiqueta">Hábitos de hoy</p><p class="suave">Cargando…</p></div>
       <div class="tarjeta" id="hoy-semana" hidden></div>
-      <div class="pronto">
-        <a class="tarjeta" href="#habitos"><span class="circulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-4.5"/></svg></span><span><b>Hábitos</b><small>Llega en la fase 4</small></span></a>
-      </div>
     </section>
 
     <section data-pantalla="gimnasio" data-titulo="Gimnasio" data-antetitulo="Tu rutina" id="zona-gimnasio" hidden></section>
 
     <section data-pantalla="dieta" data-titulo="Dieta" data-antetitulo="Menú semanal" id="zona-dieta" hidden></section>
 
-    <section data-pantalla="habitos" data-titulo="Crecimiento" data-antetitulo="Hábitos y objetivos" hidden>
-      <div class="tarjeta vacio"><span class="circulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-4.5"/></svg></span><h2>Habit tracker</h2><p class="suave">La vista mensual, las rachas y los objetivos llegan en la fase 4.</p></div>
-    </section>
+    <section data-pantalla="habitos" data-titulo="Crecimiento" data-antetitulo="Hábitos y objetivos" id="zona-habitos" hidden></section>
 
     <section data-pantalla="ajustes" data-titulo="Ajustes" data-antetitulo="Tu app" hidden>
       <form class="tarjeta" id="form-objetivos">
@@ -100,6 +96,7 @@
   </nav>
 
   <dialog class="hoja" id="receta" aria-labelledby="receta-titulo"></dialog>
+  <dialog class="hoja" id="editor" aria-labelledby="editor-titulo"></dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>
