@@ -1,0 +1,370 @@
+{
+  "secciones": ["Frutas y verduras", "Carne y pescado", "Lácteos y huevos", "Despensa", "Congelados", "Básicos de casa"],
+  "ingredientes": {
+    "aguacate": { "nombre": "Aguacates", "unidad": "ud", "uno": "aguacate", "varios": "aguacates", "seccion": "Frutas y verduras" },
+    "batata": { "nombre": "Batata", "unidad": "g", "seccion": "Frutas y verduras" },
+    "cebolla": { "nombre": "Cebollas", "unidad": "ud", "uno": "cebolla", "varios": "cebollas", "seccion": "Frutas y verduras" },
+    "ensalada": { "nombre": "Brotes de ensalada", "unidad": "g", "seccion": "Frutas y verduras" },
+    "espinacas": { "nombre": "Espinacas", "unidad": "g", "seccion": "Frutas y verduras" },
+    "fruta": { "nombre": "Fruta", "unidad": "g", "seccion": "Frutas y verduras", "envase": { "cantidad": 100, "uno": "pieza", "varios": "piezas" } },
+    "limon": { "nombre": "Limones", "unidad": "ud", "uno": "limón", "varios": "limones", "seccion": "Frutas y verduras" },
+    "patatas": { "nombre": "Patatas de microondas", "unidad": "g", "seccion": "Frutas y verduras" },
+    "pimientos": { "nombre": "Pimientos de 3 colores", "unidad": "g", "seccion": "Frutas y verduras", "envase": { "cantidad": 500, "uno": "bolsa", "varios": "bolsas" } },
+    "tomate": { "nombre": "Tomates", "unidad": "g", "seccion": "Frutas y verduras" },
+
+    "carne": { "nombre": "Carne picada magra (5 % grasa)", "unidad": "g", "seccion": "Carne y pescado" },
+    "merluza": { "nombre": "Merluza", "unidad": "g", "seccion": "Carne y pescado" },
+    "pavo": { "nombre": "Pechuga de pavo en lonchas", "unidad": "g", "seccion": "Carne y pescado" },
+    "pollo": { "nombre": "Pechuga de pollo", "unidad": "g", "seccion": "Carne y pescado" },
+    "salmon": { "nombre": "Salmón", "unidad": "g", "seccion": "Carne y pescado" },
+
+    "claras": { "nombre": "Claras de huevo", "unidad": "g", "seccion": "Lácteos y huevos" },
+    "huevo": { "nombre": "Huevos", "unidad": "ud", "uno": "huevo", "varios": "huevos", "seccion": "Lácteos y huevos" },
+    "leche": { "nombre": "Leche semidesnatada", "unidad": "ml", "seccion": "Lácteos y huevos", "envase": { "cantidad": 1000, "uno": "brik de 1 L", "varios": "briks de 1 L" } },
+    "queso-batido": { "nombre": "Queso fresco batido 0 %", "unidad": "g", "seccion": "Lácteos y huevos" },
+    "queso-fresco": { "nombre": "Queso fresco", "unidad": "g", "seccion": "Lácteos y huevos" },
+    "yogur": { "nombre": "Yogur griego", "unidad": "g", "seccion": "Lácteos y huevos" },
+
+    "arroz": { "nombre": "Arroz basmati", "unidad": "g", "seccion": "Despensa" },
+    "atun": { "nombre": "Atún al natural", "unidad": "lata", "seccion": "Despensa" },
+    "avena": { "nombre": "Avena", "unidad": "g", "seccion": "Despensa" },
+    "cereales": { "nombre": "Cereales 0 % azúcar", "unidad": "g", "seccion": "Despensa" },
+    "chia": { "nombre": "Chía", "unidad": "g", "seccion": "Despensa" },
+    "garbanzos": { "nombre": "Garbanzos cocidos (bote)", "unidad": "g", "seccion": "Despensa" },
+    "lentejas": { "nombre": "Lentejas cocidas (bote)", "unidad": "g", "seccion": "Despensa" },
+    "maiz": { "nombre": "Maíz dulce", "unidad": "g", "seccion": "Despensa" },
+    "miel": { "nombre": "Miel", "unidad": "g", "seccion": "Despensa" },
+    "pan": { "nombre": "Pan integral de molde", "unidad": "rebanada", "seccion": "Despensa" },
+    "pasta": { "nombre": "Pasta integral", "unidad": "g", "seccion": "Despensa" },
+    "proteina": { "nombre": "Proteína en polvo", "unidad": "g", "seccion": "Despensa" },
+    "tomate-triturado": { "nombre": "Tomate triturado", "unidad": "g", "seccion": "Despensa" },
+
+    "parrillada": { "nombre": "Parrillada de verduras congelada", "unidad": "g", "seccion": "Congelados" },
+
+    "aove": { "nombre": "Aceite de oliva virgen extra", "unidad": "g", "seccion": "Básicos de casa", "despensa": true },
+    "mostaza": { "nombre": "Mostaza", "seccion": "Básicos de casa", "despensa": true },
+    "soja": { "nombre": "Salsa de soja sin gluten", "seccion": "Básicos de casa", "despensa": true }
+  },
+  "recetas": [
+    {
+      "id": "cereales",
+      "nombre": "Leche con cereales y proteína",
+      "corto": "Cereales",
+      "momentos": ["desayuno", "merienda"],
+      "kcal": 323, "proteina": 23, "carbos": 46, "grasa": 5,
+      "ingredientes": [{ "id": "leche", "cantidad": 250 }, { "id": "proteina", "cantidad": 15 }, { "id": "cereales", "cantidad": 40 }],
+      "preparacion": [
+        { "metodo": "Sin cocinar", "pasos": [
+          "Agita la proteína con la leche en un vaso con tapa hasta que no queden grumos.",
+          "Echa los cereales justo antes de comer para que no se ablanden."
+        ] }
+      ]
+    },
+    {
+      "id": "sandwich",
+      "nombre": "Sándwich de atún y huevo",
+      "corto": "Sándwich",
+      "momentos": ["desayuno", "media", "merienda"],
+      "kcal": 384, "proteina": 27, "carbos": 28, "grasa": 19,
+      "ingredientes": [{ "id": "pan", "cantidad": 2 }, { "id": "huevo", "cantidad": 1 }, { "id": "aguacate", "cantidad": 0.5 }, { "id": "atun", "cantidad": 1 }, { "id": "limon", "cantidad": 0.25 }, { "id": "mostaza" }],
+      "preparacion": [
+        { "metodo": "Cazo", "pasos": [
+          "Cuece el huevo 10 minutos en agua hirviendo y enfríalo. Puedes cocer varios a la vez: aguantan hasta una semana en la nevera.",
+          "Chafa el aguacate con el limón y un poco de mostaza.",
+          "Unta el pan, reparte el atún escurrido y el huevo en rodajas, y cierra."
+        ] },
+        { "metodo": "Thermomix", "pasos": [
+          "Pon 500 g de agua en el vaso y los huevos en el cestillo. Programa 15 min / Varoma / velocidad 2 y enfríalos.",
+          "Chafa el aguacate con el limón y un poco de mostaza.",
+          "Unta el pan, reparte el atún escurrido y el huevo en rodajas, y cierra."
+        ] }
+      ]
+    },
+    {
+      "id": "batido",
+      "nombre": "Batido de proteína y avena",
+      "corto": "Batido",
+      "momentos": ["desayuno", "media", "merienda"],
+      "kcal": 365, "proteina": 38, "carbos": 34, "grasa": 9,
+      "ingredientes": [{ "id": "leche", "cantidad": 300 }, { "id": "proteina", "cantidad": 30 }, { "id": "avena", "cantidad": 30 }],
+      "preparacion": [
+        { "metodo": "Batidora", "pasos": [
+          "Pon la leche, la proteína y la avena en el vaso.",
+          "Tritura unos 30 segundos, hasta que quede fino."
+        ] },
+        { "metodo": "Thermomix", "pasos": [
+          "Tritura la avena sola 10 segundos en velocidad 10.",
+          "Añade la leche y la proteína y bate 20 segundos en velocidad 5."
+        ] }
+      ]
+    },
+    {
+      "id": "arroz-pollo",
+      "nombre": "Arroz con pollo",
+      "corto": "Arroz con pollo",
+      "momentos": ["comida"],
+      "kcal": 639, "proteina": 57, "carbos": 88, "grasa": 4,
+      "ingredientes": [{ "id": "arroz", "cantidad": 80 }, { "id": "pollo", "cantidad": 150 }, { "id": "parrillada", "cantidad": 150 }, { "id": "maiz", "cantidad": 50 }, { "id": "soja" }],
+      "preparacion": [
+        { "metodo": "Sartén", "pasos": [
+          "Cuece el arroz en agua con sal unos 12 minutos, o lo que ponga el paquete, y escúrrelo.",
+          "Corta el pollo en dados y hazlo en una sartén antiadherente a fuego medio-alto hasta que no quede rosado por dentro.",
+          "Añade la parrillada de verduras y saltéala hasta que esté caliente.",
+          "Mezcla todo con el maíz y un chorrito de soja."
+        ] },
+        { "metodo": "Thermomix", "pasos": [
+          "Pon 900 g de agua con sal en el vaso y el arroz lavado en el cestillo.",
+          "Coloca encima el Varoma, con el pollo en dados en el recipiente y las verduras en la bandeja.",
+          "Programa 20 min / Varoma / velocidad 4.",
+          "Comprueba que el pollo no esté rosado por dentro y mezcla todo con el maíz y la soja."
+        ] }
+      ]
+    },
+    {
+      "id": "batata-carne",
+      "nombre": "Batata con carne",
+      "corto": "Batata con carne",
+      "momentos": ["comida"],
+      "kcal": 590, "proteina": 40, "carbos": 63, "grasa": 20,
+      "ingredientes": [{ "id": "batata", "cantidad": 200 }, { "id": "carne", "cantidad": 150 }, { "id": "pimientos", "cantidad": 100 }, { "id": "cebolla", "cantidad": 0.5 }, { "id": "maiz", "cantidad": 50 }, { "id": "aguacate", "cantidad": 0.5 }],
+      "preparacion": [
+        { "metodo": "Microondas", "pasos": [
+          "Pincha la batata con un tenedor y hazla en el microondas 5-8 minutos, dándole la vuelta a mitad, hasta que esté blanda.",
+          "Sofríe la cebolla y los pimientos troceados en una sartén antiadherente unos 5 minutos.",
+          "Añade la carne y cocínala hasta que no quede rosada. Echa el maíz y salpimienta.",
+          "Abre la batata, rellénala y pon el aguacate en láminas por encima."
+        ] },
+        { "metodo": "Horno", "pasos": [
+          "Calienta el horno a 200 °C y asa la batata entera y pinchada unos 40-45 minutos.",
+          "Sofríe la cebolla y los pimientos troceados en una sartén antiadherente unos 5 minutos.",
+          "Añade la carne y cocínala hasta que no quede rosada. Echa el maíz y salpimienta.",
+          "Abre la batata, rellénala y pon el aguacate en láminas por encima."
+        ] }
+      ]
+    },
+    {
+      "id": "bowl",
+      "nombre": "Bowl de yogur y fruta",
+      "corto": "Bowl",
+      "momentos": ["desayuno", "media", "merienda"],
+      "kcal": 385, "proteina": 33, "carbos": 46, "grasa": 10,
+      "ingredientes": [{ "id": "avena", "cantidad": 20 }, { "id": "yogur", "cantidad": 50 }, { "id": "fruta", "cantidad": 100 }, { "id": "chia", "cantidad": 10 }, { "id": "miel", "cantidad": 10 }, { "id": "proteina", "cantidad": 30 }],
+      "preparacion": [
+        { "metodo": "Sin cocinar", "pasos": [
+          "Mezcla el yogur con la proteína y un chorrito de agua.",
+          "Pon encima la avena, la fruta troceada, la chía y la miel.",
+          "Si lo dejas hecho la noche anterior, la avena y la chía quedan más suaves."
+        ] }
+      ]
+    },
+    {
+      "id": "tortilla",
+      "nombre": "Tortilla de espinacas y atún",
+      "corto": "Tortilla",
+      "momentos": ["cena"],
+      "kcal": 390, "proteina": 41, "carbos": 4, "grasa": 29,
+      "ingredientes": [{ "id": "huevo", "cantidad": 3 }, { "id": "espinacas", "cantidad": 150 }, { "id": "atun", "cantidad": 1 }, { "id": "aove", "cantidad": 10 }],
+      "preparacion": [
+        { "metodo": "Sartén", "pasos": [
+          "Saltea las espinacas con el aceite 2-3 minutos, hasta que reduzcan.",
+          "Bate los huevos con el atún escurrido y una pizca de sal, y mézclalos con las espinacas.",
+          "Cuaja a fuego medio-bajo unos 3 minutos por cada lado."
+        ] },
+        { "metodo": "Microondas", "pasos": [
+          "Pon las espinacas en un bol hondo, caliéntalas 2 minutos y escurre el agua.",
+          "Añade los huevos batidos, el atún escurrido, el aceite y una pizca de sal.",
+          "Cocina en tandas de 1 minuto, removiendo cada vez, hasta que el huevo esté cuajado."
+        ] }
+      ]
+    },
+    {
+      "id": "salmon",
+      "nombre": "Salmón con patatas",
+      "corto": "Salmón",
+      "momentos": ["comida", "cena"],
+      "estimado": true,
+      "kcal": 520, "proteina": 40, "carbos": 38, "grasa": 23,
+      "ingredientes": [{ "id": "salmon", "cantidad": 180 }, { "id": "patatas", "cantidad": 200 }],
+      "preparacion": [
+        { "metodo": "Horno", "pasos": [
+          "Calienta el horno a 200 °C.",
+          "Pon el salmón en la bandeja con sal y pimienta y hornéalo 12-15 minutos, hasta que se separe en lascas.",
+          "Mientras, haz las patatas en el microondas según el envase."
+        ] },
+        { "metodo": "Sartén", "pasos": [
+          "Dora el salmón con la piel hacia abajo 4 minutos a fuego medio-alto.",
+          "Dale la vuelta y déjalo unos 3 minutos más, hasta que se separe en lascas.",
+          "Haz las patatas en el microondas según el envase."
+        ] }
+      ]
+    },
+    {
+      "id": "merluza",
+      "nombre": "Merluza con patatas",
+      "corto": "Merluza",
+      "momentos": ["comida", "cena"],
+      "estimado": true,
+      "kcal": 400, "proteina": 40, "carbos": 34, "grasa": 12,
+      "ingredientes": [{ "id": "merluza", "cantidad": 200 }, { "id": "patatas", "cantidad": 200 }, { "id": "aove", "cantidad": 10 }],
+      "preparacion": [
+        { "metodo": "Microondas", "pasos": [
+          "Pon la merluza con sal en un plato hondo, tápala y cocínala 3-4 minutos, hasta que esté blanca y se separe sola.",
+          "Haz las patatas en el microondas según el envase.",
+          "Aliña todo con el aceite."
+        ] },
+        { "metodo": "Horno", "pasos": [
+          "Calienta el horno a 200 °C.",
+          "Pon la merluza en la bandeja con sal y el aceite y hornéala 12-15 minutos.",
+          "Mientras, haz las patatas en el microondas según el envase."
+        ] }
+      ]
+    },
+
+    {
+      "id": "gachas",
+      "nombre": "Gachas de avena con proteína",
+      "corto": "Gachas",
+      "momentos": ["desayuno", "merienda"],
+      "reserva": true, "estimado": true,
+      "kcal": 320, "proteina": 25, "carbos": 37, "grasa": 8,
+      "ingredientes": [{ "id": "leche", "cantidad": 250 }, { "id": "avena", "cantidad": 40 }, { "id": "proteina", "cantidad": 15 }],
+      "preparacion": [
+        { "metodo": "Microondas", "pasos": [
+          "Mezcla la avena y la leche en un bol grande y caliéntalas 2 minutos, removiendo a mitad.",
+          "Deja templar un minuto y añade la proteína (con la leche muy caliente hace grumos)."
+        ] },
+        { "metodo": "Thermomix", "pasos": [
+          "Pon la avena y la leche en el vaso y programa 6 min / 90 °C / velocidad 2.",
+          "Deja templar, añade la proteína y mezcla 10 segundos en velocidad 3."
+        ] }
+      ]
+    },
+    {
+      "id": "tostadas-pavo",
+      "nombre": "Tostadas de pavo y queso fresco",
+      "corto": "Tostadas de pavo",
+      "momentos": ["desayuno", "media", "merienda"],
+      "reserva": true, "estimado": true,
+      "kcal": 360, "proteina": 32, "carbos": 32, "grasa": 11,
+      "ingredientes": [{ "id": "pan", "cantidad": 2 }, { "id": "pavo", "cantidad": 80 }, { "id": "queso-fresco", "cantidad": 60 }, { "id": "tomate", "cantidad": 100 }],
+      "preparacion": [
+        { "metodo": "Tostadora", "pasos": [
+          "Tuesta el pan.",
+          "Pon el queso fresco, el tomate en rodajas y el pavo. Salpimienta."
+        ] }
+      ]
+    },
+    {
+      "id": "queso-fruta",
+      "nombre": "Queso batido con fruta y avena",
+      "corto": "Queso batido",
+      "momentos": ["desayuno", "media", "merienda"],
+      "reserva": true, "estimado": true,
+      "kcal": 340, "proteina": 37, "carbos": 41, "grasa": 4,
+      "ingredientes": [{ "id": "queso-batido", "cantidad": 250 }, { "id": "proteina", "cantidad": 15 }, { "id": "avena", "cantidad": 30 }, { "id": "fruta", "cantidad": 100 }],
+      "preparacion": [
+        { "metodo": "Sin cocinar", "pasos": [
+          "Mezcla el queso batido con la proteína.",
+          "Añade la avena y la fruta troceada."
+        ] }
+      ]
+    },
+    {
+      "id": "pasta-pollo",
+      "nombre": "Pasta integral con pollo y tomate",
+      "corto": "Pasta con pollo",
+      "momentos": ["comida"],
+      "reserva": true, "estimado": true,
+      "kcal": 590, "proteina": 50, "carbos": 70, "grasa": 11,
+      "ingredientes": [{ "id": "pasta", "cantidad": 90 }, { "id": "pollo", "cantidad": 150 }, { "id": "tomate-triturado", "cantidad": 150 }, { "id": "parrillada", "cantidad": 100 }, { "id": "aove", "cantidad": 5 }],
+      "preparacion": [
+        { "metodo": "Sartén", "pasos": [
+          "Cuece la pasta en agua con sal el tiempo que ponga el paquete.",
+          "Dora el pollo en dados con el aceite hasta que no quede rosado.",
+          "Añade las verduras y el tomate y deja 5 minutos a fuego medio.",
+          "Mezcla con la pasta escurrida."
+        ] }
+      ]
+    },
+    {
+      "id": "lentejas-pollo",
+      "nombre": "Lentejas con pollo y verduras",
+      "corto": "Lentejas con pollo",
+      "momentos": ["comida", "cena"],
+      "reserva": true, "estimado": true,
+      "kcal": 540, "proteina": 49, "carbos": 50, "grasa": 15,
+      "ingredientes": [{ "id": "lentejas", "cantidad": 200 }, { "id": "pollo", "cantidad": 120 }, { "id": "parrillada", "cantidad": 150 }, { "id": "aove", "cantidad": 10 }, { "id": "pan", "cantidad": 1 }],
+      "preparacion": [
+        { "metodo": "Sartén", "pasos": [
+          "Dora el pollo en dados con el aceite hasta que no quede rosado.",
+          "Añade las verduras y cocina 5 minutos.",
+          "Incorpora las lentejas lavadas y escurridas con un chorrito de agua y deja 5 minutos.",
+          "Acompaña con el pan."
+        ] },
+        { "metodo": "Microondas", "pasos": [
+          "Cocina el pollo en dados en un bol tapado 3-4 minutos, hasta que no quede rosado.",
+          "Añade las verduras y las lentejas escurridas y calienta 3 minutos más.",
+          "Aliña con el aceite y acompaña con el pan."
+        ] }
+      ]
+    },
+    {
+      "id": "claras-pavo",
+      "nombre": "Revuelto de claras, pavo y espinacas",
+      "corto": "Revuelto de claras",
+      "momentos": ["cena"],
+      "reserva": true, "estimado": true,
+      "kcal": 435, "proteina": 48, "carbos": 18, "grasa": 18,
+      "ingredientes": [{ "id": "claras", "cantidad": 200 }, { "id": "huevo", "cantidad": 1 }, { "id": "pavo", "cantidad": 60 }, { "id": "espinacas", "cantidad": 150 }, { "id": "aove", "cantidad": 10 }, { "id": "pan", "cantidad": 1 }],
+      "preparacion": [
+        { "metodo": "Sartén", "pasos": [
+          "Saltea las espinacas y el pavo troceado con el aceite.",
+          "Añade las claras y el huevo y remueve a fuego suave hasta que cuaje.",
+          "Sirve con la tostada."
+        ] },
+        { "metodo": "Microondas", "pasos": [
+          "Calienta las espinacas en un bol hondo 2 minutos y escurre el agua.",
+          "Añade las claras, el huevo, el pavo y el aceite.",
+          "Cocina en tandas de 1 minuto, removiendo cada vez, hasta que cuaje. Sirve con la tostada."
+        ] }
+      ]
+    },
+    {
+      "id": "pollo-patata",
+      "nombre": "Pollo a la plancha con patata y ensalada",
+      "corto": "Pollo con patata",
+      "momentos": ["comida", "cena"],
+      "reserva": true, "estimado": true,
+      "kcal": 475, "proteina": 48, "carbos": 40, "grasa": 14,
+      "ingredientes": [{ "id": "pollo", "cantidad": 180 }, { "id": "patatas", "cantidad": 200 }, { "id": "ensalada", "cantidad": 100 }, { "id": "tomate", "cantidad": 100 }, { "id": "aove", "cantidad": 10 }],
+      "preparacion": [
+        { "metodo": "Sartén", "pasos": [
+          "Abre la pechuga en filetes finos, salpimienta y hazlos 3-4 minutos por lado, hasta que no queden rosados.",
+          "Haz las patatas en el microondas según el envase.",
+          "Prepara la ensalada y aliña con el aceite."
+        ] },
+        { "metodo": "Horno", "pasos": [
+          "Calienta el horno a 200 °C y asa la pechuga salpimentada 20-25 minutos, hasta que no quede rosada.",
+          "Haz las patatas en el microondas según el envase.",
+          "Prepara la ensalada y aliña con el aceite."
+        ] }
+      ]
+    },
+    {
+      "id": "garbanzos-atun",
+      "nombre": "Ensalada de garbanzos, atún y huevo",
+      "corto": "Ensalada de garbanzos",
+      "momentos": ["comida", "cena"],
+      "reserva": true, "estimado": true,
+      "kcal": 530, "proteina": 46, "carbos": 36, "grasa": 21,
+      "ingredientes": [{ "id": "garbanzos", "cantidad": 150 }, { "id": "atun", "cantidad": 2 }, { "id": "huevo", "cantidad": 1 }, { "id": "tomate", "cantidad": 150 }, { "id": "aove", "cantidad": 10 }],
+      "preparacion": [
+        { "metodo": "Cazo", "pasos": [
+          "Cuece el huevo 10 minutos (o usa uno que ya tengas cocido) y enfríalo.",
+          "Lava y escurre los garbanzos.",
+          "Mezcla con el tomate en dados, el atún y el huevo, y aliña con el aceite."
+        ] }
+      ]
+    }
+  ]
+}

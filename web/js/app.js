@@ -1,6 +1,7 @@
 import { leer, guardar, crearCopia, leerCopia } from './almacen.js';
 
 import { iniciarGimnasio, pintarGimnasio } from './gimnasio.js';
+import { iniciarDieta, pintarDieta } from './dieta.js';
 import { leerClave, guardarClave, borrarClave, sincronizar } from './hevy.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -120,6 +121,7 @@ formulario.addEventListener('submit', (evento) => {
   }
   datos.ajustes.objetivos = objetivos;
   guardar(datos);
+  pintarDieta();
   avisar('Objetivos guardados.');
 });
 
@@ -169,6 +171,7 @@ $('#archivo').addEventListener('change', async (evento) => {
     pintarAjustes();
     pintarHevy();
     pintarGimnasio();
+    pintarDieta();
     avisar('Copia importada.');
   } catch (error) {
     avisar(error.message);
@@ -180,6 +183,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   pintarAntetitulo();
   pintarGimnasio({ deFondo: true });
+  pintarDieta();
   // Al volver de Hevy se traen los entrenos nuevos.
   actualizarHevy({ silencioso: true });
 });
@@ -189,6 +193,7 @@ mostrarPantalla();
 aplicarTema();
 pintarAjustes();
 pintarHevy();
+iniciarDieta({ datos: () => datos, guardar: () => guardar(datos) });
 iniciarGimnasio({ datos: () => datos, guardar: () => guardar(datos) }).then(() => actualizarHevy({ silencioso: true }));
 
 const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);

@@ -16,6 +16,7 @@ const leerNumero = (texto) => {
 let app;
 let rutina;
 let elegido = iso(new Date());
+let ultimoHoy = elegido;
 let vistaMapa = 'dia';
 let grafica = '';
 let semanaElegida = 5;
@@ -315,6 +316,11 @@ export function pintarGimnasio({ deFondo = false } = {}) {
   pintarHoy();
   // Un repintado no pedido (sincronización) cerraría el teclado mientras se escribe.
   if (deFondo && zona.contains(document.activeElement) && document.activeElement.matches('input[inputmode]')) return;
+  const hoy = iso(new Date());
+  if (hoy !== ultimoHoy) {
+    if (elegido === ultimoHoy) elegido = hoy;
+    ultimoHoy = hoy;
+  }
   const abiertos = [...zona.querySelectorAll('details[open]')].map((d) => d.dataset.abierto);
   const lista = historial();
   zona.innerHTML = tiraSemana() + tarjetaRutina() + tarjetaHevy() + tarjetaRunning() + tarjetaMapa() + tarjetaVolumen(lista) + tarjetaProgresion(lista);

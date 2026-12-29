@@ -30,18 +30,16 @@
         <p>En Safari, pulsa <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Ábrela siempre desde ese icono: lo que apuntes en Safari no pasa a la app instalada.</p>
       </div>
       <div class="tarjeta destacada" id="hoy-entreno"><p class="etiqueta">Entrenamiento</p><p class="suave">Cargando…</p></div>
+      <div class="tarjeta" id="hoy-comidas"><p class="etiqueta">Comidas de hoy</p><p class="suave">Cargando…</p></div>
       <div class="tarjeta" id="hoy-semana" hidden></div>
       <div class="pronto">
-        <a class="tarjeta" href="#dieta"><span class="circulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M17.5 3c-2.2.8-3.5 3.6-3.5 7 0 2.5 1.2 4 3.5 4zM17.5 14v7"/></svg></span><span><b>Comidas</b><small>Llega en la fase 3</small></span></a>
         <a class="tarjeta" href="#habitos"><span class="circulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-4.5"/></svg></span><span><b>Hábitos</b><small>Llega en la fase 4</small></span></a>
       </div>
     </section>
 
     <section data-pantalla="gimnasio" data-titulo="Gimnasio" data-antetitulo="Tu rutina" id="zona-gimnasio" hidden></section>
 
-    <section data-pantalla="dieta" data-titulo="Dieta" data-antetitulo="Menú semanal" hidden>
-      <div class="tarjeta vacio"><span class="circulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M17.5 3c-2.2.8-3.5 3.6-3.5 7 0 2.5 1.2 4 3.5 4zM17.5 14v7"/></svg></span><h2>Menú y recetas</h2><p class="suave">El menú de la semana, las recetas y la lista de la compra llegan en la fase 3.</p></div>
-    </section>
+    <section data-pantalla="dieta" data-titulo="Dieta" data-antetitulo="Menú semanal" id="zona-dieta" hidden></section>
 
     <section data-pantalla="habitos" data-titulo="Crecimiento" data-antetitulo="Hábitos y objetivos" hidden>
       <div class="tarjeta vacio"><span class="circulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-4.5"/></svg></span><h2>Habit tracker</h2><p class="suave">La vista mensual, las rachas y los objetivos llegan en la fase 4.</p></div>
@@ -100,6 +98,8 @@
     <a href="#dieta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M17.5 3c-2.2.8-3.5 3.6-3.5 7 0 2.5 1.2 4 3.5 4zM17.5 14v7"/></svg><span>Dieta</span></a>
     <a href="#habitos"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-4.5"/></svg><span>Hábitos</span></a>
   </nav>
+
+  <dialog class="hoja" id="receta" aria-labelledby="receta-titulo"></dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>
