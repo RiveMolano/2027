@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi 2027</title>
+  <meta name="theme-color" content="#101214">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="2027">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="icon" href="iconos/icono-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header>
+    <h1 id="titulo">Hoy</h1>
+    <a href="#ajustes" class="boton-ajustes" aria-label="Ajustes">⚙︎</a>
+  </header>
+
+  <main>
+    <section data-pantalla="hoy" data-titulo="Hoy">
+      <p class="fecha" id="fecha"></p>
+      <div class="tarjeta aviso" id="aviso-instalar" hidden>
+        <h2>Instálala en el iPhone</h2>
+        <p>En Safari, pulsa <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Ábrela siempre desde ese icono: lo que apuntes en Safari no pasa a la app instalada.</p>
+      </div>
+      <div class="tarjeta"><h2>Entrenamiento</h2><p class="suave">Llega en la fase 2.</p></div>
+      <div class="tarjeta"><h2>Comidas</h2><p class="suave">Llega en la fase 3.</p></div>
+      <div class="tarjeta"><h2>Hábitos</h2><p class="suave">Llega en la fase 4.</p></div>
+    </section>
+
+    <section data-pantalla="gimnasio" data-titulo="Gimnasio" hidden>
+      <div class="tarjeta"><h2>Rutina semanal</h2><p class="suave">Ejercicios, pesos, repeticiones y progresión: llega en la fase 2.</p></div>
+    </section>
+
+    <section data-pantalla="dieta" data-titulo="Dieta" hidden>
+      <div class="tarjeta"><h2>Menú semanal</h2><p class="suave">Menú, recetas y lista de la compra: llega en la fase 3.</p></div>
+    </section>
+
+    <section data-pantalla="habitos" data-titulo="Crecimiento" hidden>
+      <div class="tarjeta"><h2>Habit tracker</h2><p class="suave">Vista mensual, rachas y objetivos: llega en la fase 4.</p></div>
+    </section>
+
+    <section data-pantalla="ajustes" data-titulo="Ajustes" hidden>
+      <form class="tarjeta" id="form-objetivos">
+        <h2>Objetivos diarios</h2>
+        <p class="suave">Se guardan solo en este móvil.</p>
+        <div class="campos">
+          <label>Kcal<input name="kcal" type="number" inputmode="numeric" min="0"></label>
+          <label>Proteína (g)<input name="proteina" type="number" inputmode="numeric" min="0"></label>
+          <label>Carbohidratos (g)<input name="carbos" type="number" inputmode="numeric" min="0"></label>
+          <label>Grasa (g)<input name="grasa" type="number" inputmode="numeric" min="0"></label>
+        </div>
+        <button type="submit" class="boton principal">Guardar objetivos</button>
+      </form>
+
+      <div class="tarjeta">
+        <h2>Apariencia</h2>
+        <label>Tema
+          <select id="tema">
+            <option value="auto">Como el móvil</option>
+            <option value="oscuro">Oscuro</option>
+            <option value="claro">Claro</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Copia de seguridad</h2>
+        <p class="suave">Guarda una copia de vez en cuando, por ejemplo en la app Archivos. Si borras la app o cambias de móvil, es la única forma de recuperar tus datos.</p>
+        <p class="suave" id="ultima-copia"></p>
+        <button type="button" class="boton principal" id="exportar">Exportar copia</button>
+        <button type="button" class="boton" id="importar">Importar copia</button>
+        <input type="file" id="archivo" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <p id="mensaje" role="status" aria-live="polite"></p>
+  </main>
+
+  <nav>
+    <a href="#hoy">Hoy</a>
+    <a href="#gimnasio">Gimnasio</a>
+    <a href="#dieta">Dieta</a>
+    <a href="#habitos">Hábitos</a>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

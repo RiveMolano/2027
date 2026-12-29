@@ -1,0 +1,54 @@
+:root {
+  --fondo: #f4f4f1; --tarjeta: #fff; --texto: #17191c; --suave: #62676d;
+  --borde: #dddcd6; --acento: #1f7a4d; --sobre-acento: #fff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fondo: #101214; --tarjeta: #1a1d21; --texto: #eceef0; --suave: #9aa1a9;
+    --borde: #2c3137; --acento: #4cc38a; --sobre-acento: #06170e;
+    color-scheme: dark;
+  }
+}
+:root[data-tema="oscuro"] {
+  --fondo: #101214; --tarjeta: #1a1d21; --texto: #eceef0; --suave: #9aa1a9;
+  --borde: #2c3137; --acento: #4cc38a; --sobre-acento: #06170e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 16px/1.45 -apple-system, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(72px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+header, main { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; }
+h1 { font-size: 28px; margin: 8px 0; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+p { margin: 0 0 8px; }
+.suave, .fecha { color: var(--suave); }
+.fecha::first-letter { text-transform: uppercase; }
+.boton-ajustes { display: grid; place-items: center; width: 44px; height: 44px; font-size: 24px; color: var(--suave); text-decoration: none; }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.tarjeta > :last-child { margin-bottom: 0; }
+.aviso { border-color: var(--acento); }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+label { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-size: 14px; color: var(--suave); }
+input, select {
+  width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; font-size: 16px;
+  color: var(--texto); background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px;
+}
+.boton {
+  display: block; width: 100%; min-height: 46px; margin-top: 8px; font: inherit; font-weight: 600;
+  color: var(--texto); background: transparent; border: 1px solid var(--borde); border-radius: 10px;
+}
+.boton.principal { color: var(--sobre-acento); background: var(--acento); border-color: var(--acento); }
+#mensaje { position: fixed; left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); max-width: 608px; margin: 0 auto; padding: 12px; text-align: center; background: var(--texto); color: var(--fondo); border-radius: 10px; }
+#mensaje:empty { display: none; }
+nav {
+  position: fixed; inset: auto 0 0 0; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--tarjeta); border-top: 1px solid var(--borde); padding-bottom: env(safe-area-inset-bottom);
+}
+nav a { padding: 18px 4px; text-align: center; font-size: 13px; color: var(--suave); text-decoration: none; }
+nav a[aria-current="page"] { color: var(--acento); font-weight: 700; }
