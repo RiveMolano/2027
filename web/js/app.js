@@ -24,6 +24,7 @@ function mostrarPantalla() {
     if (enlace.hash === `#${actual.dataset.pantalla}`) enlace.setAttribute('aria-current', 'page');
     else enlace.removeAttribute('aria-current');
   }
+  pintarAntetitulo();
   scrollTo(0, 0);
 }
 
@@ -31,18 +32,23 @@ function aplicarTema() {
   document.documentElement.dataset.tema = datos.ajustes.tema;
   const fondo = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
   $('meta[name="theme-color"]').content = fondo;
+  for (const boton of document.querySelectorAll('[data-tema-valor]')) {
+    boton.setAttribute('aria-pressed', boton.dataset.temaValor === datos.ajustes.tema);
+  }
 }
 
 function pintarAjustes() {
   for (const campo of formulario.querySelectorAll('input')) campo.value = datos.ajustes.objetivos[campo.name] ?? '';
-  $('#tema').value = datos.ajustes.tema;
   $('#ultima-copia').textContent = datos.ajustes.ultimaCopia
     ? `Última copia: ${new Date(datos.ajustes.ultimaCopia).toLocaleDateString('es-ES')}`
     : 'Todavía no has guardado ninguna copia.';
 }
 
-function pintarFecha() {
-  $('#fecha').textContent = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+// Encima del título: la fecha en Hoy y un rótulo en las demás pantallas.
+function pintarAntetitulo() {
+  const actual = pantallas.find((p) => !p.hidden);
+  $('#antetitulo').textContent = actual.dataset.antetitulo
+    ?? new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
 let sincronizando = false;
@@ -117,8 +123,10 @@ formulario.addEventListener('submit', (evento) => {
   avisar('Objetivos guardados.');
 });
 
-$('#tema').addEventListener('change', (evento) => {
-  datos.ajustes.tema = evento.target.value;
+$('#tema').addEventListener('click', (evento) => {
+  const boton = evento.target.closest('[data-tema-valor]');
+  if (!boton) return;
+  datos.ajustes.tema = boton.dataset.temaValor;
   guardar(datos);
   aplicarTema();
 });
@@ -170,7 +178,7 @@ $('#archivo').addEventListener('change', async (evento) => {
 addEventListener('hashchange', mostrarPantalla);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
-  pintarFecha();
+  pintarAntetitulo();
   pintarGimnasio({ deFondo: true });
   // Al volver de Hevy se traen los entrenos nuevos.
   actualizarHevy({ silencioso: true });
@@ -180,7 +188,6 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicarTem
 mostrarPantalla();
 aplicarTema();
 pintarAjustes();
-pintarFecha();
 pintarHevy();
 iniciarGimnasio({ datos: () => datos, guardar: () => guardar(datos) }).then(() => actualizarHevy({ silencioso: true }));
 
