@@ -1,5 +1,8 @@
 import { leer, guardar, crearCopia, leerCopia } from './almacen.js';
 
+import { iniciarGimnasio, pintarGimnasio } from './gimnasio.js';
+import { leerClave, guardarClave, borrarClave, sincronizar } from './hevy.js';
+
 const $ = (selector) => document.querySelector(selector);
 const pantallas = [...document.querySelectorAll('[data-pantalla]')];
 const formulario = $('#form-objetivos');
@@ -41,6 +44,67 @@ function pintarAjustes() {
 function pintarFecha() {
   $('#fecha').textContent = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
+
+let sincronizando = false;
+
+function pintarHevy() {
+  const conectado = leerClave() !== '';
+  const hevy = datos.hevy;
+  $('#hevy-sync').hidden = $('#hevy-quitar').hidden = !conectado;
+  $('#hevy-sync').disabled = sincronizando;
+  $('#hevy-estado').textContent = sincronizando
+    ? 'Sincronizando…'
+    : hevy?.ultimaSync
+      ? `${Object.keys(hevy.entrenos).length} entrenos. Última sincronización: ${new Date(hevy.ultimaSync).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })}.`
+      : conectado ? 'Clave guardada, aún sin sincronizar.' : 'Tus entrenos de Hevy aparecerán en Gimnasio.';
+}
+
+async function actualizarHevy({ silencioso = false } = {}) {
+  const clave = leerClave();
+  if (!clave || sincronizando) return;
+  sincronizando = true;
+  pintarHevy();
+  const origen = datos;
+  try {
+    const hevy = await sincronizar(origen.hevy, clave);
+    // Si mientras tanto se importó una copia o se cambió la clave, se descarta.
+    if (origen === datos && clave === leerClave()) {
+      datos.hevy = hevy;
+      guardar(datos);
+      pintarGimnasio({ deFondo: true });
+      if (!silencioso) avisar('Hevy sincronizado.');
+    }
+  } catch (error) {
+    if (!silencioso) avisar(error.name === 'QuotaExceededError' ? 'No queda espacio para guardar los entrenos.' : error.message);
+  } finally {
+    sincronizando = false;
+    pintarHevy();
+  }
+}
+
+$('#form-hevy').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  const campo = evento.target.elements.clave;
+  if (!campo.value.trim()) return;
+  guardarClave(campo.value.trim());
+  campo.value = '';
+  // Puede ser otra cuenta: se vuelve a descargar todo.
+  delete datos.hevy;
+  guardar(datos);
+  pintarGimnasio();
+  actualizarHevy();
+});
+
+$('#hevy-sync').addEventListener('click', () => actualizarHevy());
+
+$('#hevy-quitar').addEventListener('click', () => {
+  if (!confirm('Se borrarán la clave y los entrenos descargados de este móvil. En Hevy no se borra nada.')) return;
+  borrarClave();
+  delete datos.hevy;
+  guardar(datos);
+  pintarGimnasio();
+  pintarHevy();
+});
 
 formulario.addEventListener('submit', (evento) => {
   evento.preventDefault();
@@ -95,6 +159,8 @@ $('#archivo').addEventListener('change', async (evento) => {
     datos = nuevos;
     aplicarTema();
     pintarAjustes();
+    pintarHevy();
+    pintarGimnasio();
     avisar('Copia importada.');
   } catch (error) {
     avisar(error.message);
@@ -102,13 +168,21 @@ $('#archivo').addEventListener('change', async (evento) => {
 });
 
 addEventListener('hashchange', mostrarPantalla);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) pintarFecha(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  pintarFecha();
+  pintarGimnasio({ deFondo: true });
+  // Al volver de Hevy se traen los entrenos nuevos.
+  actualizarHevy({ silencioso: true });
+});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicarTema);
 
 mostrarPantalla();
 aplicarTema();
 pintarAjustes();
 pintarFecha();
+pintarHevy();
+iniciarGimnasio({ datos: () => datos, guardar: () => guardar(datos) }).then(() => actualizarHevy({ silencioso: true }));
 
 const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const instalada = navigator.standalone || matchMedia('(display-mode: standalone)').matches;

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mi 2027</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.hevyapp.com; object-src 'none'; base-uri 'none'">
   <meta name="theme-color" content="#101214">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="2027">
@@ -26,14 +27,12 @@
         <h2>Instálala en el iPhone</h2>
         <p>En Safari, pulsa <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Ábrela siempre desde ese icono: lo que apuntes en Safari no pasa a la app instalada.</p>
       </div>
-      <div class="tarjeta"><h2>Entrenamiento</h2><p class="suave">Llega en la fase 2.</p></div>
+      <div class="tarjeta" id="hoy-entreno"><h2>Entrenamiento</h2><p class="suave">Cargando…</p></div>
       <div class="tarjeta"><h2>Comidas</h2><p class="suave">Llega en la fase 3.</p></div>
       <div class="tarjeta"><h2>Hábitos</h2><p class="suave">Llega en la fase 4.</p></div>
     </section>
 
-    <section data-pantalla="gimnasio" data-titulo="Gimnasio" hidden>
-      <div class="tarjeta"><h2>Rutina semanal</h2><p class="suave">Ejercicios, pesos, repeticiones y progresión: llega en la fase 2.</p></div>
-    </section>
+    <section data-pantalla="gimnasio" data-titulo="Gimnasio" id="gimnasio" hidden></section>
 
     <section data-pantalla="dieta" data-titulo="Dieta" hidden>
       <div class="tarjeta"><h2>Menú semanal</h2><p class="suave">Menú, recetas y lista de la compra: llega en la fase 3.</p></div>
@@ -55,6 +54,18 @@
         </div>
         <button type="submit" class="boton principal">Guardar objetivos</button>
       </form>
+
+      <div class="tarjeta">
+        <h2>Conectar Hevy</h2>
+        <p class="suave" id="hevy-estado"></p>
+        <form id="form-hevy">
+          <label>Clave de API de Hevy<input name="clave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button type="submit" class="boton principal">Guardar y sincronizar</button>
+        </form>
+        <button type="button" class="boton" id="hevy-sync" hidden>Sincronizar ahora</button>
+        <button type="button" class="boton" id="hevy-quitar" hidden>Desconectar Hevy</button>
+        <p class="suave pequeno">Necesitas Hevy Pro. La clave está en hevy.com/settings?developer. Se guarda solo en este móvil y no se incluye en las copias.</p>
+      </div>
 
       <div class="tarjeta">
         <h2>Apariencia</h2>

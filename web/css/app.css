@@ -1,18 +1,18 @@
 :root {
   --fondo: #f4f4f1; --tarjeta: #fff; --texto: #17191c; --suave: #62676d;
-  --borde: #dddcd6; --acento: #1f7a4d; --sobre-acento: #fff;
+  --borde: #dddcd6; --acento: #4d7c0f; --sobre-acento: #fff;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
     --fondo: #101214; --tarjeta: #1a1d21; --texto: #eceef0; --suave: #9aa1a9;
-    --borde: #2c3137; --acento: #4cc38a; --sobre-acento: #06170e;
+    --borde: #2c3137; --acento: #b5e34a; --sobre-acento: #141c05;
     color-scheme: dark;
   }
 }
 :root[data-tema="oscuro"] {
   --fondo: #101214; --tarjeta: #1a1d21; --texto: #eceef0; --suave: #9aa1a9;
-  --borde: #2c3137; --acento: #4cc38a; --sobre-acento: #06170e;
+  --borde: #2c3137; --acento: #b5e34a; --sobre-acento: #141c05;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -52,3 +52,48 @@ nav {
 }
 nav a { padding: 18px 4px; text-align: center; font-size: 13px; color: var(--suave); text-decoration: none; }
 nav a[aria-current="page"] { color: var(--acento); font-weight: 700; }
+
+.acento { color: var(--acento); }
+.mayuscula::first-letter { text-transform: uppercase; }
+.pequeno { font-size: 13px; }
+a.boton { display: grid; place-items: center; text-decoration: none; }
+button { font: inherit; color: inherit; }
+.boton:disabled { opacity: .5; }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cabecera h2 { margin: 0; }
+.flecha { width: 44px; height: 44px; font-size: 24px; background: none; border: 1px solid var(--borde); border-radius: 10px; }
+.selector { display: flex; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+.selector button { min-height: 36px; padding: 0 14px; border: 0; background: none; }
+.selector button[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); font-weight: 600; }
+.semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.semana button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 8px 0; background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; }
+.semana small { max-width: 100%; overflow: hidden; font-size: 10px; color: var(--suave); }
+.semana .es-hoy { border-color: var(--acento); }
+.semana button[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); }
+.semana button[aria-pressed="true"] small { color: inherit; }
+.ejercicio { display: flex; gap: 12px; align-items: flex-start; padding: 10px; margin-bottom: 8px; border: 1px solid var(--borde); border-radius: 12px; }
+.ejercicio:has(> input:checked) { border-color: var(--acento); }
+.ejercicio details { flex: 1; min-width: 0; }
+.ejercicio summary { list-style: none; }
+.ejercicio summary::-webkit-details-marker { display: none; }
+.ejercicio summary span { display: block; font-size: 13px; }
+input[type="checkbox"] { flex: none; width: 26px; height: 26px; min-height: 0; margin: 4px 0 0; accent-color: var(--acento); }
+.linea { flex-direction: row; justify-content: flex-start; align-items: center; margin-bottom: 10px; font-size: 16px; color: var(--texto); }
+.linea input { margin: 0 8px 0 0; }
+.series { margin-top: 10px; }
+.serie { display: grid; grid-template-columns: 20px 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 6px; }
+.serie span { color: var(--suave); font-size: 13px; }
+.cuerpo { display: block; width: 100%; max-height: 380px; margin: 4px 0 8px; }
+.cuerpo path { fill: var(--borde); stroke: var(--tarjeta); stroke-width: 1; }
+.cuerpo .silueta { fill: var(--fondo); stroke: var(--suave); stroke-width: 1; }
+.cuerpo .activo { fill: var(--acento); }
+.cuerpo text { fill: var(--suave); font-size: 14px; }
+.barras { display: flex; align-items: flex-end; gap: 6px; margin: 8px 0; }
+.barras div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.barras i { width: 100%; min-height: 2px; background: var(--acento); border-radius: 4px 4px 0 0; }
+.barras small { font-size: 11px; }
+.barras span { font-size: 10px; color: var(--suave); white-space: nowrap; }
+.barras div { max-width: 56px; }
+.barras { justify-content: center; }
+.ejercicio summary::after { content: 'Apuntar ▾'; display: block; margin-top: 4px; font-size: 12px; color: var(--acento); }
+.ejercicio details[open] summary::after { content: 'Cerrar ▴'; }
