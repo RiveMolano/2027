@@ -6,6 +6,7 @@ const TRAZOS = {
   derecha: '<path d="m10 6 6 6-6 6"/>',
   luna: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
 };
 
 export const icono = (nombre) => `<svg class="icono" viewBox="0 0 24 24" aria-hidden="true">${TRAZOS[nombre]}</svg>`;

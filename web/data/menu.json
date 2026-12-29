@@ -1,0 +1,18 @@
+{
+  "momentos": [
+    { "id": "desayuno", "nombre": "Desayuno" },
+    { "id": "media", "nombre": "Media mañana" },
+    { "id": "comida", "nombre": "Comida" },
+    { "id": "merienda", "nombre": "Merienda" },
+    { "id": "cena", "nombre": "Cena" }
+  ],
+  "dias": {
+    "1": { "desayuno": "cereales", "media": "sandwich", "comida": "arroz-pollo", "merienda": "batido", "cena": "tortilla" },
+    "2": { "desayuno": "cereales", "media": "sandwich", "comida": "batata-carne", "merienda": "bowl", "cena": "salmon" },
+    "3": { "desayuno": "cereales", "media": "sandwich", "comida": "batata-carne", "merienda": "batido", "cena": "merluza" },
+    "4": { "desayuno": "cereales", "media": "sandwich", "comida": "arroz-pollo", "merienda": "bowl", "cena": "tortilla" },
+    "5": { "desayuno": "cereales", "media": "sandwich", "comida": "arroz-pollo", "merienda": "batido", "cena": "salmon" },
+    "6": { "desayuno": "cereales", "media": "batido", "comida": "batata-carne", "merienda": "bowl", "cena": "tortilla" },
+    "0": { "desayuno": "cereales", "media": "batido", "comida": "arroz-pollo", "merienda": "bowl", "cena": "tortilla" }
+  }
+}

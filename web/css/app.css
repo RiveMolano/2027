@@ -109,8 +109,7 @@ nav a[aria-current="page"] { color: var(--acento); background: var(--acento-suav
 .datos b { display: block; font-size: 21px; letter-spacing: -0.02em; }
 .datos small { font-size: 13px; font-weight: 600; color: var(--suave); }
 .datos span { display: block; font-size: 11px; color: var(--suave); }
-.pronto { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.pronto a { display: grid; gap: 12px; align-content: start; text-decoration: none; color: inherit; }
+.pronto a { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
 .pronto b { display: block; }
 .pronto small { display: block; font-size: 12px; color: var(--suave); }
 .vacio { display: grid; justify-items: center; gap: 8px; padding: 44px 24px; text-align: center; }
@@ -170,6 +169,67 @@ nav a[aria-current="page"] { color: var(--acento); background: var(--acento-suav
 .medida i { display: block; height: 100%; background: var(--acento); border-radius: 0 4px 4px 0; }
 .medidas b { text-align: right; font-variant-numeric: tabular-nums; }
 
+/* ---- Dieta ---- */
+.selector.vistas { margin-bottom: 14px; background: var(--tarjeta); border: 1px solid var(--borde); }
+.selector.vistas button { padding: 0 4px; }
+.enlace { padding: 4px 0; font-size: 13px; font-weight: 600; color: var(--acento); white-space: nowrap; text-decoration: none; background: none; border: 0; }
+.enlace:disabled { opacity: 0.4; }
+.plato { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 0; text-align: left; background: none; border: 0; border-top: 1px solid var(--borde); }
+.platos .plato:first-of-type { padding-top: 0; border-top: 0; }
+.platos .plato:last-child { padding-bottom: 0; }
+.plato .momento { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
+.plato b { display: block; font-weight: 600; line-height: 1.3; }
+.plato small { display: block; font-size: 12px; color: var(--suave); font-variant-numeric: tabular-nums; }
+.plato .icono { width: 18px; height: 18px; color: var(--suave); }
+.plato .dif { text-align: right; white-space: nowrap; }
+.metas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.metas.una { grid-template-columns: 1fr; margin-top: 4px; }
+.metas.dos { grid-template-columns: 1fr 1fr; padding-top: 14px; border-top: 1px solid var(--borde); }
+#hoy-comidas .platos { margin-bottom: 12px; }
+.tarjeta.platos > .etiqueta { margin-bottom: 10px; }
+.meta { min-width: 0; }
+.meta > span:first-child { display: block; font-size: 12px; color: var(--suave); }
+.meta b { display: block; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.meta b small { font-size: 11px; font-weight: 600; color: var(--suave); }
+.metas.una .meta b { font-size: 34px; line-height: 1.15; }
+.metas.una .meta b small { font-size: 15px; }
+.meta .pista { display: block; height: 8px; margin: 5px 0 4px; overflow: hidden; background: var(--acento-suave); border-radius: 4px; }
+.meta .pista i { display: block; height: 100%; background: var(--acento); border-radius: 0 4px 4px 0; }
+.meta em { display: block; font-size: 11px; font-style: normal; color: var(--suave); }
+
+.tarjeta.rejilla { padding: 12px 0 12px 10px; }
+.desliza { overflow-x: auto; }
+.desliza table { border-collapse: separate; border-spacing: 0; font-size: 12px; }
+.desliza th, .desliza td { padding: 3px; }
+.desliza thead th { padding-bottom: 6px; font-size: 11px; color: var(--suave); }
+.desliza thead th.es-hoy { color: var(--acento); }
+.desliza tr > :first-child { position: sticky; left: 0; z-index: 1; max-width: 70px; padding-right: 8px; text-align: left; font-size: 11px; line-height: 1.2; color: var(--suave); background: var(--tarjeta); }
+.desliza td button { display: block; width: 88px; min-height: 54px; padding: 6px; font-size: 12px; line-height: 1.25; background: var(--hueco); border: 1px solid transparent; border-radius: 12px; }
+.desliza td button.cambiado { background: var(--acento-suave); border-color: var(--acento); }
+.desliza tfoot td { padding-top: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+.desliza tfoot b { display: block; font-size: 13px; }
+.desliza tfoot small { display: block; color: var(--suave); }
+
+.compra label { flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; padding: 10px 0; font-size: 15px; color: var(--texto); border-top: 1px solid var(--borde); }
+.compra label:first-of-type { border-top: 0; }
+.compra label:last-child { padding-bottom: 0; }
+.compra label b { font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--suave); }
+.compra label.hecho span { color: var(--suave); text-decoration: line-through; }
+
+/* ---- Hoja de receta ---- */
+.hoja { width: 100%; max-width: 640px; max-height: 92vh; max-height: 92dvh; margin: auto auto 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; color: var(--texto); background: var(--tarjeta); border: 1px solid var(--borde); border-bottom: 0; border-radius: 26px 26px 0 0; }
+.hoja::backdrop { background: rgb(0 0 0 / 0.55); }
+html:has(.hoja[open]) { overflow: hidden; }
+.hoja-dentro { padding: 0 18px calc(24px + env(safe-area-inset-bottom)); }
+.hoja-cab { position: sticky; top: 0; z-index: 1; margin: 0 -18px 4px; padding: 14px 18px 8px; background: var(--tarjeta); }
+.hoja h3 { margin: 22px 0 8px; font-size: 15px; }
+.datos.cuatro { grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
+.datos.cuatro div { padding: 10px 8px; text-align: center; }
+.datos.cuatro b { font-size: 19px; white-space: nowrap; }
+.pasos { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: paso; }
+.pasos li { position: relative; min-height: 24px; margin-bottom: 10px; padding-left: 36px; counter-increment: paso; }
+.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 24px; height: 24px; font-size: 12px; font-weight: 700; color: var(--acento); background: var(--acento-suave); border-radius: 50%; }
+
 /* ---- Gráficas ---- */
 .anillo { width: 72px; height: 72px; flex: none; }
 .anillo circle { fill: none; stroke-width: 7; }
@@ -196,8 +256,10 @@ nav a[aria-current="page"] { color: var(--acento); background: var(--acento-suav
 /* ---- Movimiento ---- */
 @media (prefers-reduced-motion: no-preference) {
   [data-pantalla] { animation: entrar 0.24s ease-out; }
+  .hoja[open] { animation: subir 0.24s ease-out; }
   .boton, .redondo, .boton-ajustes, .semana button, nav a, .pronto a { transition: transform 0.1s; }
   .boton:active, .redondo:active, .boton-ajustes:active, .semana button:active, nav a:active, .pronto a:active { transform: scale(0.96); }
   .ejercicio summary .icono { transition: transform 0.2s; }
 }
 @keyframes entrar { from { opacity: 0; transform: translateY(8px); } }
+@keyframes subir { from { opacity: 0; transform: translateY(48px); } }
