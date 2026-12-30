@@ -7,7 +7,23 @@ const vacio = () => ({ ajustes: { tema: 'auto', objetivos: {} } });
 
 const esObjeto = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 
+// El running que antes se apuntaba en Gimnasio pasa a ser una actividad de Cardio.
+// Se hace al leer, así que también vale para las copias antiguas que se importen.
+function pasarRunning(datos) {
+  const registros = datos.gimnasio?.registros;
+  if (!esObjeto(registros)) return;
+  for (const [fecha, dia] of Object.entries(registros)) {
+    const r = dia?.running;
+    if (!r) continue;
+    if (r.hecho || r.km != null || r.min != null) {
+      ((datos.cardio ??= {}).actividades ??= {})[`r-${fecha}`] = { fecha, tipo: 'correr', min: r.min ?? null, km: r.km ?? null };
+    }
+    delete dia.running;
+  }
+}
+
 function completar(datos) {
+  pasarRunning(datos);
   const base = vacio();
   const ajustes = esObjeto(datos.ajustes) ? datos.ajustes : {};
   return {

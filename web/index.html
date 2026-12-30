@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mi 2027</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.hevyapp.com; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.hevyapp.com https://intervals.icu; object-src 'none'; base-uri 'none'">
   <meta name="theme-color" content="#0d0f11">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="2027">
@@ -37,6 +37,8 @@
 
     <section data-pantalla="gimnasio" data-titulo="Gimnasio" data-antetitulo="Tu rutina" id="zona-gimnasio" hidden></section>
 
+    <section data-pantalla="cardio" data-titulo="Cardio" data-antetitulo="Running y deporte" id="zona-cardio" hidden></section>
+
     <section data-pantalla="dieta" data-titulo="Dieta" data-antetitulo="Menú semanal" id="zona-dieta" hidden></section>
 
     <section data-pantalla="habitos" data-titulo="Crecimiento" data-antetitulo="Hábitos y objetivos" id="zona-habitos" hidden></section>
@@ -67,6 +69,18 @@
       </div>
 
       <div class="tarjeta">
+        <h2>Conectar Garmin</h2>
+        <p class="suave" id="garmin-estado"></p>
+        <form id="form-garmin">
+          <label>Clave de API de intervals.icu<input name="clave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button type="submit" class="boton principal">Guardar y sincronizar</button>
+        </form>
+        <button type="button" class="boton" id="garmin-sync" hidden>Sincronizar ahora</button>
+        <button type="button" class="boton" id="garmin-quitar" hidden>Desconectar Garmin</button>
+        <p class="suave pequeno nota">Se hace a través de intervals.icu, un servicio gratuito que recibe tus datos de Garmin. En intervals.icu/settings conecta Garmin, marca los datos diarios (pasos, sueño, pulso) y copia tu clave en «Developer Settings». La clave se guarda solo en este móvil y no se incluye en las copias.</p>
+      </div>
+
+      <div class="tarjeta">
         <h2>Apariencia</h2>
         <div class="selector" id="tema" role="group" aria-label="Tema">
           <button type="button" data-tema-valor="auto">Automático</button>
@@ -91,12 +105,14 @@
   <nav>
     <a href="#hoy"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9"/></svg><span>Hoy</span></a>
     <a href="#gimnasio"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12M4.5 8.5v7M19.5 8.5v7M8 12h8M2 12h2.5M19.5 12H22"/></svg><span>Gimnasio</span></a>
+    <a href="#cardio"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4.5" r="1.8"/><path d="m7 10 3.5-2.5 3.5 3 4 1M12.5 9l-2.5 5 4 3-.5 4M10 14l-2.5 3.5H4"/></svg><span>Cardio</span></a>
     <a href="#dieta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M17.5 3c-2.2.8-3.5 3.6-3.5 7 0 2.5 1.2 4 3.5 4zM17.5 14v7"/></svg><span>Dieta</span></a>
     <a href="#habitos"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-4.5"/></svg><span>Hábitos</span></a>
   </nav>
 
   <dialog class="hoja" id="receta" aria-labelledby="receta-titulo"></dialog>
   <dialog class="hoja" id="editor" aria-labelledby="editor-titulo"></dialog>
+  <dialog class="hoja" id="actividad" aria-labelledby="actividad-titulo"></dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>

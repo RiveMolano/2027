@@ -38,7 +38,7 @@ function escala(minimo, maximo) {
   return { bajo, alto: marcas.at(-1), marcas };
 }
 
-export function linea(puntos, elegido, formato) {
+export function linea(puntos, elegido, formato, unidad = 'kg') {
   const ANCHO = 320;
   const ALTO = 136;
   const izquierda = 30;
@@ -51,7 +51,7 @@ export function linea(puntos, elegido, formato) {
   const trazo = puntos.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.valor).toFixed(1)}`).join('');
   const zona = (ANCHO - izquierda) / puntos.length;
 
-  return `<svg class="grafica-linea" viewBox="0 0 ${ANCHO} ${ALTO}" role="img" aria-label="Evolución: ${puntos.map((p) => `${p.etiqueta}, ${formato(p.valor)} kg`).join('; ')}">
+  return `<svg class="grafica-linea" viewBox="0 0 ${ANCHO} ${ALTO}" role="img" aria-label="Evolución: ${puntos.map((p) => `${p.etiqueta}, ${formato(p.valor)} ${unidad}`).join('; ')}">
     ${marcas.map((m) => `<line class="rejilla" x1="${izquierda}" x2="${ANCHO}" y1="${y(m)}" y2="${y(m)}"/><text x="${izquierda - 6}" y="${y(m)}" text-anchor="end" dominant-baseline="central">${formato(m)}</text>`).join('')}
     <path class="area" d="${trazo}L${x(puntos.length - 1)} ${suelo}L${x(0)} ${suelo}Z"/><path class="trazo" d="${trazo}"/>
     ${puntos.map((p, i) => `<circle class="punto" cx="${x(i)}" cy="${y(p.valor)}" r="${i === elegido ? 6 : 4}"/>`).join('')}
