@@ -107,7 +107,7 @@ function curva(puntos, maximo) {
   const ancho = puntos.length * COLUMNA;
   const y = (v) => (66 - (v / maximo) * 60).toFixed(1);
   const vistos = puntos.map((v, i) => [i * COLUMNA + COLUMNA / 2, v]).filter(([, v]) => v != null);
-  return `<svg class="curva" width="${ancho}" height="72" viewBox="0 0 ${ancho} 72" role="img" aria-label="Gráfica de los puntos de cada día; los números están en la fila Puntos">
+  return `<svg class="curva" width="${ancho}" height="72" viewBox="0 0 ${ancho} 72" preserveAspectRatio="none" role="img" aria-label="Gráfica de los puntos de cada día; los números están en la fila Puntos">
     <line x1="0" x2="${ancho}" y1="${y(0)}" y2="${y(0)}"/><line x1="0" x2="${ancho}" y1="${y(maximo)}" y2="${y(maximo)}"/>
     <path d="${vistos.map(([x, v], i) => `${i ? 'L' : 'M'}${x} ${y(v)}`).join('')}"/>
     ${vistos.map(([x, v]) => `<circle cx="${x}" cy="${y(v)}" r="3"/>`).join('')}</svg>`;
@@ -143,7 +143,7 @@ function marcador(h) {
     <span><b>${esc(x.nombre)}</b><small>Racha: ${seguidos.actual} ${seguidos.actual === 1 ? 'día' : 'días'} · récord: ${seguidos.mejor}</small></span>
     <em>${pct(t ? v / t : null)}<small>${v} de ${t}</small></em>
     <span class="pista"><i style="width:${t ? Math.round((100 * v) / t) : 0}%"></i></span></button>`;
-  return `<div class="tarjeta"><p class="etiqueta">Cumplimiento de ${nombreMes(mes)}</p>
+  return `<div class="tarjeta marcador"><p class="etiqueta">Cumplimiento de ${nombreMes(mes)}</p>
       <p class="cifra">${tocaban ? Math.round((100 * hechas) / tocaban) : '–'} <small>%</small></p>
       ${filas.map(fila).join('')}</div>
     <button type="button" class="boton principal" data-nuevo>Nuevo hábito</button>`;
@@ -214,6 +214,7 @@ function pintarZona() {
     objetivos: () => vistaObjetivos(h),
     anio: () => vistaAnio(h),
   };
+  zona().dataset.modo = vista;
   zona().innerHTML = selector + vistas[vista]();
   const caja = zona().querySelector('.cuadro');
   if (caja && desplazado != null) caja.scrollLeft = desplazado;
@@ -224,9 +225,15 @@ function irAHoy() {
   const caja = zona().querySelector('.cuadro');
   if (!caja) return;
   const columna = caja.querySelector('thead .es-hoy');
-  const visibles = Math.floor((caja.clientWidth - NOMBRE) / COLUMNA);
+  if (!columna) {
+    caja.scrollLeft = 0;
+    return;
+  }
+  // Se miden las columnas porque en el ordenador son de otro ancho.
+  const nombre = caja.querySelector('tbody th').offsetWidth;
+  const visibles = Math.floor((caja.clientWidth - nombre) / columna.offsetWidth);
   // Se desplaza por columnas enteras para que no quede un día cortado junto a los nombres.
-  caja.scrollLeft = columna ? columna.offsetLeft - NOMBRE - (visibles - 1) * COLUMNA : 0;
+  caja.scrollLeft = columna.offsetLeft - nombre - (visibles - 1) * columna.offsetWidth;
 }
 
 /* ---- Hoja: apuntes de un día, hábito u objetivo ---- */

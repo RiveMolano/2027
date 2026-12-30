@@ -323,7 +323,8 @@ export function pintarGimnasio({ deFondo = false } = {}) {
   }
   const abiertos = [...zona.querySelectorAll('details[open]')].map((d) => d.dataset.abierto);
   const lista = historial();
-  zona.innerHTML = tiraSemana() + tarjetaRutina() + tarjetaHevy() + tarjetaRunning() + tarjetaMapa() + tarjetaVolumen(lista) + tarjetaProgresion(lista);
+  zona.innerHTML = `${tiraSemana()}<div class="columna">${tarjetaRutina()}${tarjetaHevy()}${tarjetaRunning()}</div>
+    <div class="columna">${tarjetaMapa()}${tarjetaVolumen(lista)}${tarjetaProgresion(lista)}</div>`;
   for (const d of zona.querySelectorAll('details')) d.open = abiertos.includes(d.dataset.abierto);
 }
 

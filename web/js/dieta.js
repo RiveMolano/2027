@@ -111,7 +111,7 @@ function vistaSemana() {
 }
 
 function vistaRecetas() {
-  const grupo = (titulo, lista) => `<div class="tarjeta platos"><p class="etiqueta">${titulo}</p>${lista.map((r) => `
+  const grupo = (titulo, lista) => `<div class="tarjeta platos recetas"><p class="etiqueta">${titulo}</p>${lista.map((r) => `
     <button type="button" class="plato" data-receta="${esc(r.id)}"><span class="crece"><b>${esc(r.nombre)}</b><small>${macros(r)}</small></span>${icono('derecha')}</button>`).join('')}</div>`;
   const todas = [...recetas.values()];
   return `${grupo('En tu menú', todas.filter((r) => !r.reserva))}${grupo('De reserva', todas.filter((r) => r.reserva))}
@@ -157,7 +157,7 @@ function vistaCompra() {
   return `<div class="tarjeta destacada"><div class="cabecera centrada"><div><p class="etiqueta">Lista de la compra</p><h2>${hechas} de ${cosas.length} en el carro</h2></div>
       <button type="button" class="enlace" data-desmarcar ${Object.keys(marcas).length ? '' : 'disabled'}>Quitar marcas</button></div>
       <p class="suave pequeno">Para una semana, según tu menú${hayCambios() ? ' y los platos que has cambiado' : ''}.</p></div>
-    ${grupos.map((g) => `<div class="tarjeta compra"><p class="etiqueta">${esc(g.seccion)}</p>${g.cosas.map(fila).join('')}</div>`).join('')}`;
+    <div class="secciones">${grupos.map((g) => `<div class="tarjeta compra"><p class="etiqueta">${esc(g.seccion)}</p>${g.cosas.map(fila).join('')}</div>`).join('')}</div>`;
 }
 
 /* ---- Tarjeta de Hoy ---- */
@@ -257,6 +257,7 @@ export function pintarDieta() {
   const selector = `<div class="selector vistas" role="group" aria-label="Vista">${Object.entries(VISTAS)
     .map(([valor, texto]) => `<button type="button" data-vista="${valor}" aria-pressed="${vista === valor}">${texto}</button>`).join('')}</div>`;
   const vistas = { dia: vistaDia, semana: vistaSemana, recetas: vistaRecetas, compra: vistaCompra };
+  zona().dataset.modo = vista;
   zona().innerHTML = selector + vistas[vista]();
   const tabla = zona().querySelector('.desliza');
   if (tabla && desplazado != null) tabla.scrollLeft = desplazado;

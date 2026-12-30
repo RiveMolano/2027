@@ -347,3 +347,103 @@ form.tarjeta label, .hoja form label { margin-bottom: 10px; }
 }
 @keyframes entrar { from { opacity: 0; transform: translateY(8px); } }
 @keyframes subir { from { opacity: 0; transform: translateY(48px); } }
+
+/* ---- Ordenador ---- */
+/* Envoltorios que solo sirven para repartir en columnas en pantallas grandes. */
+.columna, .secciones { display: contents; }
+
+/* Se pide también altura para que un móvil tumbado se siga viendo como móvil. */
+@media (min-width: 900px) and (min-height: 500px) {
+  body { padding-bottom: 32px; padding-left: 216px; }
+  header, main { max-width: 1320px; padding-inline: 28px; }
+  header { padding-top: 28px; margin-bottom: 20px; }
+  #mensaje { left: 232px; bottom: 24px; }
+
+  /* La barra de abajo pasa a ser un menú lateral, con Ajustes al final. */
+  nav { top: 0; bottom: 0; left: 0; right: auto; display: flex; flex-direction: column; width: 216px; max-width: none; margin: 0; padding: 26px 12px; background: var(--tarjeta); -webkit-backdrop-filter: none; backdrop-filter: none; border-width: 0 1px 0 0; border-radius: 0; box-shadow: none; }
+  nav::before { content: 'Mi 2027'; padding: 0 12px 18px; font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+  nav a, .boton-ajustes { display: flex; align-items: center; gap: 12px; padding: 11px 12px; font-size: 15px; font-weight: 600; color: var(--suave); border-radius: 14px; }
+  .boton-ajustes { position: fixed; z-index: 2; left: 12px; bottom: 20px; width: 191px; height: auto; justify-content: flex-start; text-decoration: none; background: none; border: 0; }
+  .boton-ajustes::after { content: 'Ajustes'; }
+  body:has([data-pantalla="ajustes"]:not([hidden])) .boton-ajustes { color: var(--acento); background: var(--acento-suave); }
+
+  .selector.vistas { max-width: 460px; }
+  .semana-nav { max-width: 380px; }
+
+  /* Hoy */
+  [data-pantalla="hoy"] { columns: 2; column-gap: 14px; }
+  [data-pantalla="hoy"] > .tarjeta { break-inside: avoid; }
+  #aviso-instalar { column-span: all; }
+  .marca span { text-wrap: balance; }
+
+  /* Gimnasio: a la izquierda lo que se hace y a la derecha lo que se mira. */
+  #zona-gimnasio { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; column-gap: 14px; }
+  #zona-gimnasio > :is(.semana-nav, .semana) { grid-column: 1 / -1; }
+  .columna { display: block; }
+  .series { max-width: 440px; }
+  .grafica-linea { max-width: 480px; margin-inline: auto; }
+
+  /* Dieta */
+  #zona-dieta[data-modo="dia"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 14px; }
+  #zona-dieta[data-modo="dia"] > * { grid-column: 1 / -1; }
+  #zona-dieta[data-modo="dia"] > .tarjeta { grid-column: auto; }
+  #zona-dieta > .boton { max-width: 360px; margin-inline: auto; }
+  .desliza table { width: 100%; table-layout: fixed; }
+  .desliza thead tr > :first-child { width: 96px; }
+  .desliza tr > :first-child { max-width: none; font-size: 12px; }
+  .desliza td button { width: 100%; min-height: 64px; }
+  .tarjeta.rejilla { padding-right: 10px; }
+  .recetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 28px; }
+  .recetas > .etiqueta { grid-column: 1 / -1; }
+  .recetas.platos .plato { padding: 11px 0; border-top: 1px solid var(--borde); }
+  .secciones { display: block; columns: 270px; column-gap: 14px; }
+  .secciones > .tarjeta { break-inside: avoid; }
+
+  /* Hábitos: el mes entero a la vista, sin desplazar. */
+  .cuadro { scroll-padding-left: 136px; }
+  .tarjeta.con-cuadro { padding-right: 12px; }
+  .tabla-habitos { width: 100% !important; min-width: 920px; }
+  .tabla-habitos col { width: auto !important; }
+  .tabla-habitos col:first-child { width: 136px !important; }
+  .tabla-habitos th, .tabla-habitos td { padding-inline: 1px; }
+  .tabla-habitos tr > :first-child { padding-inline: 0 6px; font-size: 12px; }
+  .tabla-habitos :is(.cruz, .peso, thead button) { width: 100%; max-width: 30px; margin-inline: auto; }
+  .tabla-habitos .cruz { height: auto; aspect-ratio: 1; }
+  .curva { width: 100%; }
+  .curva :is(line, path) { vector-effect: non-scaling-stroke; }
+  .marcador { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); column-gap: 28px; }
+  .marcador > :is(.etiqueta, .cifra) { grid-column: 1 / -1; }
+  #zona-habitos > .boton { max-width: 320px; margin-inline: auto; }
+  .diario { columns: 2; column-gap: 28px; }
+  .diario li { margin-top: 0; padding-top: 6px; break-inside: avoid; }
+  #zona-habitos:is([data-modo="objetivos"], [data-modo="anio"]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 14px; }
+  #zona-habitos > :is(.selector, .meses) { grid-column: 1 / -1; }
+  .meses { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+
+  /* Ajustes */
+  [data-pantalla="ajustes"] { columns: 340px; column-gap: 14px; }
+  [data-pantalla="ajustes"] > .tarjeta { break-inside: avoid; }
+
+  /* Las hojas salen en el centro, como una ventana. */
+  .hoja { max-width: 540px; max-height: 86vh; margin: auto; border-bottom: 1px solid var(--borde); border-radius: 22px; }
+  .hoja-dentro { padding-bottom: 24px; }
+}
+
+/* Con ratón, se nota lo que se puede pulsar. */
+@media (min-width: 900px) and (min-height: 500px) and (hover: hover) {
+  nav a:not([aria-current]):hover, .boton-ajustes:hover { color: var(--texto); background: var(--hueco); }
+  .semana button:not([aria-pressed="true"]):hover, .meses button:not([aria-pressed="true"]):hover { border-color: var(--apagado); }
+  .tabla-habitos .cruz:not(:disabled):hover { border-color: var(--acento); }
+  .marca:hover, .desliza td button:hover { box-shadow: inset 0 0 0 1px var(--apagado); }
+  .plato:hover b, .racha:hover b, .objetivo .texto:hover { color: var(--acento); }
+}
+
+/* En pantallas muy anchas, Hoy cabe en tres columnas, con la semana bajo el entrenamiento. */
+@media (min-width: 1320px) and (min-height: 500px) {
+  [data-pantalla="hoy"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'aviso aviso aviso' 'entreno comidas habitos' 'semana comidas habitos'; grid-template-rows: auto max-content 1fr; align-items: start; column-gap: 14px; }
+  #aviso-instalar { grid-area: aviso; }
+  #hoy-entreno { grid-area: entreno; }
+  #hoy-comidas { grid-area: comidas; }
+  #hoy-habitos { grid-area: habitos; }
+  #hoy-semana { grid-area: semana; }
+}
