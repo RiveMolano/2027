@@ -19,5 +19,5 @@ Para probarla en un ordenador: `python3 -m http.server -d web` y abrir `http://l
 - [x] 2. Gimnasio (con conexión a Hevy)
 - [x] 3. Dieta
 - [x] 4. Hábitos
-- [x] Cardio: running y otros deportes, con datos de Garmin a través de intervals.icu
+- [x] Cardio: resumen, running y sueño y pasos, con gráficas y objetivos, y datos de Garmin a través de intervals.icu
 - [ ] 5. Widget
