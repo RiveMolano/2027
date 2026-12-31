@@ -323,8 +323,51 @@ form.tarjeta label, .hoja form label { margin-bottom: 10px; }
 .actividad > .icono { width: 18px; height: 18px; color: var(--suave); }
 .c-lista > .enlace { margin-top: 8px; }
 .meta-km { margin: 10px 0 6px; }
-.objetivo-km { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 12px; }
-.objetivo-km input { width: 130px; text-align: center; font-weight: 600; }
+.campo-meta { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 12px; }
+.campo-meta input { width: 120px; text-align: center; font-weight: 600; }
+.frescura { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -4px 4px 10px; }
+.datos button { display: flex; flex-direction: column; min-width: 0; padding: 10px 12px; text-align: left; background: var(--hueco); border: 0; border-radius: 15px; }
+.datos .avance { height: 4px; margin: 6px 0 0; }
+/* Cada pestaña ocupa según su texto, para que «Sueño y pasos» no se parta. */
+.selector.pestanas button { flex-basis: auto; white-space: nowrap; }
+@media (max-width: 359px) {
+  #zona-cardio .datos { gap: 6px; }
+  #zona-cardio .datos > * { padding: 8px; }
+  #zona-cardio .datos b { font-size: 17px; }
+}
+.lectura p:last-child { margin-bottom: 0; }
+.por-deporte { margin: 0; padding: 0; list-style: none; }
+.por-deporte li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--borde); }
+.por-deporte li:first-child { padding-top: 2px; border-top: 0; }
+.por-deporte li:last-child { padding-bottom: 0; }
+.por-deporte b, .por-deporte small { display: block; }
+.por-deporte b { font-weight: 600; line-height: 1.3; }
+.por-deporte small { font-size: 12px; color: var(--suave); }
+.por-deporte em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.por-deporte .avance { grid-column: 1 / -1; margin: 0; }
+.tabla { margin-top: 14px; }
+.tabla summary { font-size: 13px; font-weight: 600; color: var(--acento); list-style: none; cursor: pointer; }
+.tabla summary::-webkit-details-marker { display: none; }
+.tabla ul { max-height: 250px; margin-top: 8px; overflow-y: auto; }
+.tabla li { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* ---- Barras que se recorren con el dedo ---- */
+.barras { position: relative; height: 132px; margin: 16px 34px 0 0; border-bottom: 1px solid var(--borde); touch-action: pan-y; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.columnitas { position: absolute; inset: 0; display: flex; gap: 2px; }
+.columnitas b { display: flex; flex: 1; min-width: 0; align-items: flex-end; justify-content: center; border-radius: 6px 6px 0 0; }
+.columnitas i { display: block; width: 100%; max-width: 24px; min-height: 3px; background: var(--acento); border-radius: 4px 4px 0 0; opacity: 0.45; }
+.columnitas b.elegida { background: var(--hueco); }
+.columnitas b.elegida i { opacity: 1; }
+.linea-y, .linea-objetivo { position: absolute; left: 0; right: -34px; height: 0; pointer-events: none; }
+.linea-y { border-top: 1px solid var(--borde); }
+.linea-objetivo { border-top: 1.5px dashed var(--suave); }
+.linea-y i, .linea-objetivo i { position: absolute; right: 0; font-size: 10px; line-height: 1.2; font-style: normal; color: var(--suave); }
+.linea-y i { bottom: 1px; }
+.linea-objetivo i { top: 2px; font-weight: 700; color: var(--texto); }
+.eje-x { position: relative; height: 15px; margin: 5px 34px 12px 0; }
+.eje-x span { position: absolute; transform: translateX(-50%); font-size: 10px; white-space: nowrap; color: var(--suave); }
+.clave { display: flex; align-items: center; gap: 7px; margin: -4px 0 12px; font-size: 11px; }
+.clave i { width: 18px; border-top: 1.5px dashed var(--suave); }
 .deportes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 12px; }
 .deportes button { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 9px 2px 7px; font-size: 12px; font-weight: 600; color: var(--suave); background: var(--hueco); border: 1px solid transparent; border-radius: 14px; }
 .deportes button[aria-pressed="true"] { color: var(--acento); background: var(--acento-suave); border-color: var(--acento); }
@@ -402,12 +445,9 @@ input::-webkit-date-and-time-value { text-align: left; }
   .series { max-width: 440px; }
   .grafica-linea { max-width: 480px; margin-inline: auto; }
 
-  /* Cardio: a la izquierda la semana y la lista; a la derecha el running. */
-  #zona-cardio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'semana running' 'diario running' 'lista running'; grid-template-rows: auto auto 1fr; align-items: start; column-gap: 14px; }
-  .c-semana { grid-area: semana; }
-  .c-diario { grid-area: diario; }
-  .c-lista { grid-area: lista; }
-  .c-running { grid-area: running; }
+  /* Cardio: las tarjetas se reparten en dos columnas. */
+  .cardio-cols, .salud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 14px; }
+  .barras { height: 160px; }
 
   /* Dieta */
   #zona-dieta[data-modo="dia"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 14px; }

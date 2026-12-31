@@ -61,7 +61,7 @@ const cuantos = (lista, uno, varios) => {
 };
 
 // Hevy y Garmin funcionan igual: una clave que solo está en este móvil y lo descargado en datos[nombre].
-function conexion({ nombre, api, marca, contar, sinConectar, sinEspacio, avisoQuitar, repintar }) {
+function conexion({ nombre, api, marca, contar, sinConectar, sinEspacio, avisoQuitar, repintar, cada = 0 }) {
   let sincronizando = false;
   const parte = (sufijo) => $(`#${nombre}-${sufijo}`);
 
@@ -80,6 +80,8 @@ function conexion({ nombre, api, marca, contar, sinConectar, sinEspacio, avisoQu
   async function actualizar({ silencioso = false } = {}) {
     const clave = api.leerClave();
     if (!clave || sincronizando) return;
+    // Las sincronizaciones automáticas no se repiten si la anterior es de hace muy poco.
+    if (silencioso && Date.now() - Date.parse(datos[nombre]?.ultimaSync) < cada) return;
     sincronizando = true;
     pintar();
     const origen = datos;
@@ -142,6 +144,7 @@ const garmin = conexion({
   nombre: 'garmin',
   api: apiGarmin,
   marca: 'Garmin',
+  cada: 5 * 60000,
   contar: (g) => `${cuantos(g.actividades, 'actividad', 'actividades')} y ${cuantos(g.diario, 'día', 'días')} de datos`,
   sinConectar: 'Tus pasos, sueño y actividades de Garmin aparecerán en Cardio.',
   sinEspacio: 'No queda espacio para guardar los datos de Garmin.',
@@ -239,7 +242,7 @@ garmin.pintar();
 iniciarDieta({ datos: () => datos, guardar: () => guardar(datos) });
 iniciarHabitos({ datos: () => datos, guardar: () => guardar(datos) });
 iniciarGimnasio({ datos: () => datos, guardar: () => guardar(datos) }).then(() => hevy.actualizar({ silencioso: true }));
-iniciarCardio({ datos: () => datos, guardar: () => guardar(datos), avisar, alCambiar: () => pintarGimnasio() }).then(() => garmin.actualizar({ silencioso: true }));
+iniciarCardio({ datos: () => datos, guardar: () => guardar(datos), avisar, alCambiar: () => pintarGimnasio(), sincronizar: () => garmin.actualizar() }).then(() => garmin.actualizar({ silencioso: true }));
 
 const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const instalada = navigator.standalone || matchMedia('(display-mode: standalone)').matches;

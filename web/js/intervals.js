@@ -52,17 +52,24 @@ const resumir = (a) => ({
   min: a.moving_time ? Math.round(a.moving_time / 60) : null,
   km: a.distance ? Math.round(a.distance / 10) / 100 : null,
   pulso: a.average_heartrate ?? null,
+  pulsoMax: a.max_heartrate ?? null,
+  desnivel: a.total_elevation_gain != null ? Math.round(a.total_elevation_gain) : null,
   kcal: a.calories ?? null,
+});
+
+const resumirDia = (d) => ({
+  pasos: d.steps ?? null, sueno: d.sleepSecs ?? null, nota: d.sleepScore ?? null,
+  pulso: d.restingHR ?? null, vfc: d.hrv ?? null, vo2: d.vo2max ?? null,
 });
 
 /** Devuelve el estado de Garmin actualizado sin modificar el anterior (si algo falla, no cambia nada). */
 export async function sincronizar(previo, clave) {
   const inicio = new Date();
-  // La primera vez, seis meses; después, el último mes, por si se ha cambiado o borrado algo.
-  const desde = iso(sumarDias(inicio, previo?.ultimaSync ? -30 : -180));
+  // Siempre seis meses: el historial puede llegar a intervals.icu después de la primera vez. Son pocos datos.
+  const desde = iso(sumarDias(inicio, -180));
   const [lista, registros] = await Promise.all([
-    pedir('activities', { oldest: desde, fields: 'id,type,name,start_date_local,distance,moving_time,average_heartrate,calories' }, clave),
-    pedir('wellness', { oldest: desde, newest: iso(inicio), fields: 'id,steps,restingHR,sleepSecs' }, clave),
+    pedir('activities', { oldest: desde, fields: 'id,type,name,start_date_local,distance,moving_time,average_heartrate,max_heartrate,total_elevation_gain,calories' }, clave),
+    pedir('wellness', { oldest: desde, newest: iso(inicio), fields: 'id,steps,restingHR,sleepSecs,sleepScore,hrv,vo2max' }, clave),
   ]);
 
   const actividades = Object.fromEntries(Object.entries(previo?.actividades ?? {}).filter(([, a]) => a.fecha < desde));
@@ -71,7 +78,8 @@ export async function sincronizar(previo, clave) {
   }
   const diario = Object.fromEntries(Object.entries(previo?.diario ?? {}).filter(([fecha]) => fecha < desde));
   for (const d of registros) {
-    if (d.steps || d.restingHR || d.sleepSecs) diario[d.id] = { pasos: d.steps ?? null, pulso: d.restingHR ?? null, sueno: d.sleepSecs ?? null };
+    const dia = resumirDia(d);
+    if (Object.values(dia).some((v) => v > 0)) diario[d.id] = dia;
   }
   return { actividades, diario, ultimaSync: inicio.toISOString() };
 }
