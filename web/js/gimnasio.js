@@ -2,6 +2,7 @@ import { iso, desdeIso, sumarDias, lunesDe } from './fechas.js';
 import { mapaCuerpo, NOMBRES } from './cuerpo.js';
 import { anillo, columnas, linea } from './graficas.js';
 import { icono } from './iconos.js';
+import { actividades, actividadesDe, kmCorriendo, nombreActividad } from './cardio.js';
 
 const LETRAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -106,7 +107,8 @@ function nivelesSemana(fecha) {
 
 const fechasHevy = () => new Set(entrenosHevy().map((w) => w.fecha));
 const hizoGimnasio = (fecha, conHevy) => conHevy.has(fecha) || Object.values(registroDe(fecha).ejercicios ?? {}).some((r) => r.hecho);
-const corrio = (fecha) => Boolean(registroDe(fecha).running?.hecho);
+const cardioDe = (fecha) => actividadesDe(app.datos(), fecha);
+const corrio = (fecha) => cardioDe(fecha).some((a) => a.tipo === 'correr');
 const nombreDia = (fecha) => desdeIso(fecha).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric' });
 
 function semanaDe(fecha) {
@@ -147,7 +149,7 @@ function tiraSemana() {
   const dias = semanaDe(desdeIso(elegido));
   const conHevy = fechasHevy();
   const botones = dias.map((f, i) => {
-    const hecho = hizoGimnasio(f, conHevy) || corrio(f);
+    const hecho = hizoGimnasio(f, conHevy) || cardioDe(f).length > 0;
     return `<button type="button" data-dia="${f}" aria-pressed="${f === elegido}" class="${f === iso(new Date()) ? 'es-hoy' : ''}">
       <span>${LETRAS[i]}</span><b>${desdeIso(f).getDate()}</b><small>${esc(planDe(f)?.nombre ?? (tocaCorrer(f) ? 'Correr' : 'Libre'))}</small><i class="${hecho ? 'hecho' : ''}"></i></button>`;
   }).join('');
@@ -180,7 +182,7 @@ function tarjetaRutina() {
   if (!plan) {
     return `<div class="tarjeta destacada"><div class="fila"><span class="circulo">${icono('luna')}</span><div>
       <p class="etiqueta">${nombreDia(elegido)}</p><h2 class="grande">Descanso</h2>
-      <p class="suave pequeno">Sin pesas${tocaCorrer(elegido) ? ', solo running' : ''}.</p></div></div></div>`;
+      <p class="suave pequeno">Sin pesas${tocaCorrer(elegido) ? ', solo running. <a class="enlace" href="#cardio">Ir a Cardio</a>' : ''}.</p></div></div></div>`;
   }
   const hechos = plan.ejercicios.filter((e) => registroDe(elegido).ejercicios?.[e.id]?.hecho).length;
   const series = plan.ejercicios.reduce((t, e) => t + e.series, 0);
@@ -189,19 +191,6 @@ function tarjetaRutina() {
       <p class="suave pequeno">${plan.ejercicios.length} ejercicios · ${series} series${plan.nota ? ` · ${esc(plan.nota.toLowerCase())}` : ''}</p>
     </div>${anillo(hechos, plan.ejercicios.length)}</div>
     ${plan.ejercicios.map(tarjetaEjercicio).join('')}</div>`;
-}
-
-function tarjetaRunning() {
-  if (!tocaCorrer(elegido)) return '';
-  const r = registroDe(elegido).running ?? {};
-  const valor = (n) => (n != null ? String(Number(n)).replace('.', ',') : '');
-  return `<div class="tarjeta"><div class="fila"><span class="circulo">${icono('running')}</span>
-      <div class="crece"><h2>Running</h2><p class="suave pequeno">${rutina.running.minutos} min de base, variando la distancia</p></div>
-      <input type="checkbox" data-correr="hecho" ${r.hecho ? 'checked' : ''} aria-label="Running hecho"></div>
-    <div class="campos">
-      <label>Distancia (km)<input data-correr="km" inputmode="decimal" value="${valor(r.km)}" placeholder="–"></label>
-      <label>Tiempo (min)<input data-correr="min" inputmode="decimal" value="${valor(r.min)}" placeholder="${rutina.running.minutos}"></label>
-    </div></div>`;
 }
 
 function tarjetaHevy() {
@@ -279,7 +268,9 @@ function pintarHoy() {
   const hechos = plan?.ejercicios.filter((e) => registroDe(hoy).ejercicios?.[e.id]?.hecho).length ?? 0;
   const chips = [];
   if (plan?.nota) chips.push(plan.nota);
-  if (tocaCorrer(hoy)) chips.push(`Running ${rutina.running.minutos} min${corrio(hoy) ? ' ✓' : ''}`);
+  if (tocaCorrer(hoy)) chips.push(`${plan ? 'Running ' : ''}${rutina.running.minutos} min${corrio(hoy) ? ' ✓' : ''}`);
+  const otros = cardioDe(hoy).filter((a) => !(a.tipo === 'correr' && tocaCorrer(hoy)));
+  for (const nombre of new Set(otros.map(nombreActividad))) chips.push(`${nombre} ✓`);
   if (hevy.length) chips.push('Registrado en Hevy ✓');
 
   let cuerpo = '';
@@ -288,16 +279,17 @@ function pintarHoy() {
     cuerpo = mapaCuerpo(niveles) + leyenda(Object.fromEntries(Object.entries(niveles).filter(([, v]) => v === 1)));
   }
   document.querySelector('#hoy-entreno').innerHTML = `<div class="cabecera"><div>
-      <p class="etiqueta">Entrenamiento</p><h2 class="grande">${esc(plan?.nombre ?? 'Descanso')}</h2>
+      <p class="etiqueta">Entrenamiento</p><h2 class="grande">${esc(plan?.nombre ?? (tocaCorrer(hoy) ? 'Running' : 'Descanso'))}</h2>
       ${chips.length ? `<div class="chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
-    </div>${plan ? anillo(hechos, plan.ejercicios.length) : `<span class="circulo">${icono('luna')}</span>`}</div>
-    ${cuerpo}<a class="boton principal" href="#gimnasio" data-ir-hoy>Abrir gimnasio</a>`;
+    </div>${plan ? anillo(hechos, plan.ejercicios.length) : `<span class="circulo">${icono(tocaCorrer(hoy) ? 'correr' : 'luna')}</span>`}</div>
+    ${cuerpo}${plan ? '<a class="boton principal" href="#gimnasio" data-ir-hoy>Abrir gimnasio</a>' : ''}
+    <button type="button" class="boton${plan ? '' : ' principal'}" data-apuntar>Apuntar cardio</button>`;
 
   const dias = semanaDe(new Date());
   const conHevy = fechasHevy();
-  const km = dias.reduce((t, f) => t + (Number(registroDe(f).running?.km) || 0), 0);
+  const km = kmCorriendo(actividades(app.datos()), dias);
   const puntos = dias.map((f, i) => {
-    const hecho = hizoGimnasio(f, conHevy) || corrio(f);
+    const hecho = hizoGimnasio(f, conHevy) || cardioDe(f).length > 0;
     return `<li class="${hecho ? 'hecho' : ''} ${f === hoy ? 'es-hoy' : ''}" aria-label="${nombreDia(f)}${hecho ? ': entrenado' : ''}"><i>${hecho ? icono('check') : ''}</i>${LETRAS[i]}</li>`;
   }).join('');
   const resumen = document.querySelector('#hoy-semana');
@@ -323,7 +315,7 @@ export function pintarGimnasio({ deFondo = false } = {}) {
   }
   const abiertos = [...zona.querySelectorAll('details[open]')].map((d) => d.dataset.abierto);
   const lista = historial();
-  zona.innerHTML = `${tiraSemana()}<div class="columna">${tarjetaRutina()}${tarjetaHevy()}${tarjetaRunning()}</div>
+  zona.innerHTML = `${tiraSemana()}<div class="columna">${tarjetaRutina()}${tarjetaHevy()}</div>
     <div class="columna">${tarjetaMapa()}${tarjetaVolumen(lista)}${tarjetaProgresion(lista)}</div>`;
   for (const d of zona.querySelectorAll('details')) d.open = abiertos.includes(d.dataset.abierto);
 }
@@ -332,12 +324,9 @@ export function pintarGimnasio({ deFondo = false } = {}) {
 function alEscribir(evento) {
   const campo = evento.target;
   if (!campo.matches('input[inputmode]')) return;
-  if (campo.dataset.ej) {
-    const r = registroEditable(elegido, campo.dataset.ej);
-    (r.series[campo.dataset.serie] ??= {})[campo.dataset.campo] = leerNumero(campo.value);
-  } else {
-    ((registros()[elegido] ??= {}).running ??= {})[campo.dataset.correr] = leerNumero(campo.value);
-  }
+  if (!campo.dataset.ej) return;
+  const r = registroEditable(elegido, campo.dataset.ej);
+  (r.series[campo.dataset.serie] ??= {})[campo.dataset.campo] = leerNumero(campo.value);
   app.guardar();
 }
 
@@ -348,9 +337,6 @@ function alCambiar(evento) {
     puntoElegido = null;
   } else if (campo.dataset.hecho) {
     registroEditable(elegido, campo.dataset.hecho).hecho = campo.checked;
-    app.guardar();
-  } else if (campo.dataset.correr === 'hecho') {
-    ((registros()[elegido] ??= {}).running ??= {}).hecho = campo.checked;
     app.guardar();
   } else return;
   pintarGimnasio();

@@ -1,9 +1,11 @@
 import { leer, guardar, crearCopia, leerCopia } from './almacen.js';
 
 import { iniciarGimnasio, pintarGimnasio } from './gimnasio.js';
+import { iniciarCardio, pintarCardio } from './cardio.js';
 import { iniciarDieta, pintarDieta } from './dieta.js';
 import { iniciarHabitos, pintarHabitos } from './habitos.js';
-import { leerClave, guardarClave, borrarClave, sincronizar } from './hevy.js';
+import * as apiHevy from './hevy.js';
+import * as apiGarmin from './intervals.js';
 
 const $ = (selector) => document.querySelector(selector);
 const pantallas = [...document.querySelectorAll('[data-pantalla]')];
@@ -53,65 +55,98 @@ function pintarAntetitulo() {
     ?? new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-let sincronizando = false;
+const cuantos = (lista, uno, varios) => {
+  const n = Object.keys(lista).length;
+  return `${n} ${n === 1 ? uno : varios}`;
+};
 
-function pintarHevy() {
-  const conectado = leerClave() !== '';
-  const hevy = datos.hevy;
-  $('#hevy-sync').hidden = $('#hevy-quitar').hidden = !conectado;
-  $('#hevy-sync').disabled = sincronizando;
-  $('#hevy-estado').textContent = sincronizando
-    ? 'Sincronizando…'
-    : hevy?.ultimaSync
-      ? `${Object.keys(hevy.entrenos).length} entrenos. Última sincronización: ${new Date(hevy.ultimaSync).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })}.`
-      : conectado ? 'Clave guardada, aún sin sincronizar.' : 'Tus entrenos de Hevy aparecerán en Gimnasio.';
-}
+// Hevy y Garmin funcionan igual: una clave que solo está en este móvil y lo descargado en datos[nombre].
+function conexion({ nombre, api, marca, contar, sinConectar, sinEspacio, avisoQuitar, repintar }) {
+  let sincronizando = false;
+  const parte = (sufijo) => $(`#${nombre}-${sufijo}`);
 
-async function actualizarHevy({ silencioso = false } = {}) {
-  const clave = leerClave();
-  if (!clave || sincronizando) return;
-  sincronizando = true;
-  pintarHevy();
-  const origen = datos;
-  try {
-    const hevy = await sincronizar(origen.hevy, clave);
-    // Si mientras tanto se importó una copia o se cambió la clave, se descarta.
-    if (origen === datos && clave === leerClave()) {
-      datos.hevy = hevy;
-      guardar(datos);
-      pintarGimnasio({ deFondo: true });
-      if (!silencioso) avisar('Hevy sincronizado.');
-    }
-  } catch (error) {
-    if (!silencioso) avisar(error.name === 'QuotaExceededError' ? 'No queda espacio para guardar los entrenos.' : error.message);
-  } finally {
-    sincronizando = false;
-    pintarHevy();
+  function pintar() {
+    const conectado = api.leerClave() !== '';
+    const previo = datos[nombre];
+    parte('sync').hidden = parte('quitar').hidden = !conectado;
+    parte('sync').disabled = sincronizando;
+    parte('estado').textContent = sincronizando
+      ? 'Sincronizando…'
+      : previo?.ultimaSync
+        ? `${contar(previo)}. Última sincronización: ${new Date(previo.ultimaSync).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })}.`
+        : conectado ? 'Clave guardada, aún sin sincronizar.' : sinConectar;
   }
+
+  async function actualizar({ silencioso = false } = {}) {
+    const clave = api.leerClave();
+    if (!clave || sincronizando) return;
+    sincronizando = true;
+    pintar();
+    const origen = datos;
+    try {
+      const nuevo = await api.sincronizar(origen[nombre], clave);
+      // Si mientras tanto se importó una copia o se cambió la clave, se descarta.
+      if (origen === datos && clave === api.leerClave()) {
+        datos[nombre] = nuevo;
+        guardar(datos);
+        repintar({ deFondo: true });
+        if (!silencioso) avisar(`${marca} sincronizado.`);
+      }
+    } catch (error) {
+      if (!silencioso) avisar(error.name === 'QuotaExceededError' ? sinEspacio : error.message);
+    } finally {
+      sincronizando = false;
+      pintar();
+    }
+  }
+
+  $(`#form-${nombre}`).addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const campo = evento.target.elements.clave;
+    if (!campo.value.trim()) return;
+    api.guardarClave(campo.value.trim());
+    campo.value = '';
+    // Puede ser otra cuenta: se vuelve a descargar todo.
+    delete datos[nombre];
+    guardar(datos);
+    repintar();
+    actualizar();
+  });
+
+  parte('sync').addEventListener('click', () => actualizar());
+
+  parte('quitar').addEventListener('click', () => {
+    if (!confirm(avisoQuitar)) return;
+    api.borrarClave();
+    delete datos[nombre];
+    guardar(datos);
+    repintar();
+    pintar();
+  });
+
+  return { pintar, actualizar };
 }
 
-$('#form-hevy').addEventListener('submit', (evento) => {
-  evento.preventDefault();
-  const campo = evento.target.elements.clave;
-  if (!campo.value.trim()) return;
-  guardarClave(campo.value.trim());
-  campo.value = '';
-  // Puede ser otra cuenta: se vuelve a descargar todo.
-  delete datos.hevy;
-  guardar(datos);
-  pintarGimnasio();
-  actualizarHevy();
+const hevy = conexion({
+  nombre: 'hevy',
+  api: apiHevy,
+  marca: 'Hevy',
+  contar: (h) => cuantos(h.entrenos, 'entreno', 'entrenos'),
+  sinConectar: 'Tus entrenos de Hevy aparecerán en Gimnasio.',
+  sinEspacio: 'No queda espacio para guardar los entrenos.',
+  avisoQuitar: 'Se borrarán la clave y los entrenos descargados de este móvil. En Hevy no se borra nada.',
+  repintar: (opciones) => pintarGimnasio(opciones),
 });
 
-$('#hevy-sync').addEventListener('click', () => actualizarHevy());
-
-$('#hevy-quitar').addEventListener('click', () => {
-  if (!confirm('Se borrarán la clave y los entrenos descargados de este móvil. En Hevy no se borra nada.')) return;
-  borrarClave();
-  delete datos.hevy;
-  guardar(datos);
-  pintarGimnasio();
-  pintarHevy();
+const garmin = conexion({
+  nombre: 'garmin',
+  api: apiGarmin,
+  marca: 'Garmin',
+  contar: (g) => `${cuantos(g.actividades, 'actividad', 'actividades')} y ${cuantos(g.diario, 'día', 'días')} de datos`,
+  sinConectar: 'Tus pasos, sueño y actividades de Garmin aparecerán en Cardio.',
+  sinEspacio: 'No queda espacio para guardar los datos de Garmin.',
+  avisoQuitar: 'Se borrarán la clave y los datos de Garmin descargados en este móvil. En Garmin y en intervals.icu no se borra nada.',
+  repintar: (opciones) => { pintarCardio(opciones); pintarGimnasio(opciones); },
 });
 
 formulario.addEventListener('submit', (evento) => {
@@ -170,7 +205,9 @@ $('#archivo').addEventListener('change', async (evento) => {
     datos = nuevos;
     aplicarTema();
     pintarAjustes();
-    pintarHevy();
+    hevy.pintar();
+    garmin.pintar();
+    pintarCardio();
     pintarGimnasio();
     pintarDieta();
     pintarHabitos();
@@ -185,20 +222,24 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   pintarAntetitulo();
   pintarGimnasio({ deFondo: true });
+  pintarCardio({ deFondo: true });
   pintarDieta();
   pintarHabitos({ deFondo: true });
-  // Al volver de Hevy se traen los entrenos nuevos.
-  actualizarHevy({ silencioso: true });
+  // Al volver de Hevy o de Garmin se trae lo nuevo.
+  hevy.actualizar({ silencioso: true });
+  garmin.actualizar({ silencioso: true });
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicarTema);
 
 mostrarPantalla();
 aplicarTema();
 pintarAjustes();
-pintarHevy();
+hevy.pintar();
+garmin.pintar();
 iniciarDieta({ datos: () => datos, guardar: () => guardar(datos) });
 iniciarHabitos({ datos: () => datos, guardar: () => guardar(datos) });
-iniciarGimnasio({ datos: () => datos, guardar: () => guardar(datos) }).then(() => actualizarHevy({ silencioso: true }));
+iniciarGimnasio({ datos: () => datos, guardar: () => guardar(datos) }).then(() => hevy.actualizar({ silencioso: true }));
+iniciarCardio({ datos: () => datos, guardar: () => guardar(datos), avisar, alCambiar: () => pintarGimnasio() }).then(() => garmin.actualizar({ silencioso: true }));
 
 const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const instalada = navigator.standalone || matchMedia('(display-mode: standalone)').matches;

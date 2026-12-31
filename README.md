@@ -1,6 +1,6 @@
 # 2027
 
-App web instalable (PWA) para organizar el año: hoy, gimnasio, dieta y hábitos.
+App web instalable (PWA) para organizar el año: hoy, gimnasio, cardio, dieta y hábitos.
 
 - `web/`: la app. Es lo único que se publica.
 - `web/data/rutina.json`: la rutina semanal y el running.
@@ -9,7 +9,7 @@ App web instalable (PWA) para organizar el año: hoy, gimnasio, dieta y hábitos
 - `web/data/recetas.json`: ingredientes, cantidades, pasos y macros de cada receta. La lista de la compra sale de aquí.
 - `.github/workflows/publicar.yml`: publica `web/` en GitHub Pages al fusionar en `main`.
 
-Los datos personales se guardan solo en el dispositivo. No los añadas al repositorio.
+Los datos personales se guardan solo en el dispositivo. No los añadas al repositorio. Las claves de Hevy e intervals.icu tampoco: se escriben en Ajustes.
 
 Para probarla en un ordenador: `python3 -m http.server -d web` y abrir `http://localhost:8000`.
 
@@ -19,4 +19,5 @@ Para probarla en un ordenador: `python3 -m http.server -d web` y abrir `http://l
 - [x] 2. Gimnasio (con conexión a Hevy)
 - [x] 3. Dieta
 - [x] 4. Hábitos
+- [x] Cardio: running y otros deportes, con datos de Garmin a través de intervals.icu
 - [ ] 5. Widget
