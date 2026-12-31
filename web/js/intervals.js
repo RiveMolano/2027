@@ -58,8 +58,8 @@ const resumir = (a) => ({
 /** Devuelve el estado de Garmin actualizado sin modificar el anterior (si algo falla, no cambia nada). */
 export async function sincronizar(previo, clave) {
   const inicio = new Date();
-  // La primera vez, seis meses; después, el último mes, por si se ha cambiado o borrado algo.
-  const desde = iso(sumarDias(inicio, previo?.ultimaSync ? -30 : -180));
+  // Siempre seis meses: el historial puede llegar a intervals.icu después de la primera vez. Son pocos datos.
+  const desde = iso(sumarDias(inicio, -180));
   const [lista, registros] = await Promise.all([
     pedir('activities', { oldest: desde, fields: 'id,type,name,start_date_local,distance,moving_time,average_heartrate,calories' }, clave),
     pedir('wellness', { oldest: desde, newest: iso(inicio), fields: 'id,steps,restingHR,sleepSecs' }, clave),

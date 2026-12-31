@@ -1,5 +1,5 @@
 // Con conexión se usa siempre lo último publicado; sin ella, la copia guardada.
-const CACHE = 'mi2027-v7';
+const CACHE = 'mi2027-v8';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/app.js', 'js/almacen.js',
   'js/gimnasio.js', 'js/cuerpo.js', 'js/hevy.js', 'js/fechas.js', 'js/graficas.js', 'js/iconos.js', 'js/dieta.js',
