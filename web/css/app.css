@@ -361,7 +361,7 @@ form.tarjeta label, .hoja form label { margin-bottom: 10px; }
 .linea-y, .linea-objetivo { position: absolute; left: 0; right: -34px; height: 0; pointer-events: none; }
 .linea-y { border-top: 1px solid var(--borde); }
 .linea-objetivo { border-top: 1.5px dashed var(--suave); }
-.linea-y i, .linea-objetivo i { position: absolute; right: 0; font-size: 10px; font-style: normal; color: var(--suave); }
+.linea-y i, .linea-objetivo i { position: absolute; right: 0; font-size: 10px; line-height: 1.2; font-style: normal; color: var(--suave); }
 .linea-y i { bottom: 1px; }
 .linea-objetivo i { top: 2px; font-weight: 700; color: var(--texto); }
 .eje-x { position: relative; height: 15px; margin: 5px 34px 12px 0; }

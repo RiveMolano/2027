@@ -79,7 +79,8 @@ export function barras({ valores, lecturas, elegida, tope, marcas, meta, rotulos
   const alto = (v) => Math.min(100, (100 * v) / tope).toFixed(2);
   const actual = lecturas[elegida];
   // La referencia que cae junto al objetivo se quita para que no se pisen los textos.
-  const referencias = marcas.filter((m) => !meta || Math.abs(m.valor - meta.valor) > tope * 0.08);
+  // El rótulo del objetivo va bajo su línea, así que necesita más hueco por debajo que por encima.
+  const referencias = marcas.filter((m) => !meta || m.valor - meta.valor > tope * 0.06 || meta.valor - m.valor > tope * 0.22);
   return `<div class="lectura" aria-live="polite"><p class="cifra"><span>${actual.valor}</span> <small>${actual.unidad}</small></p>
       <p class="suave pequeno">${actual.detalle}</p></div>
     <div class="barras" tabindex="0" role="group" aria-label="${descripcion}. Se recorre con las flechas.">
